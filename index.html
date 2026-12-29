@@ -127,6 +127,13 @@
 }
     
 </style>
+    
+<link rel="preconnect" href="https://http2.mlstatic.com">
+<link rel="preconnect" href="https://imagenes.compragamer.com">
+
+<link rel="dns-prefetch" href="//http2.mlstatic.com">
+<link rel="dns-prefetch" href="//imagenes.compragamer.com">
+
 </head>
 <body>
 <div class="topbar">VENTA MAYORISTA · PEDIDOS DIRECTOS · ATENCIÓN PERSONALIZADA</div>
@@ -1621,7 +1628,7 @@ filteredOffers.forEach(o=>{
 
         if(o.category==='gamer'){
             const images=(o.images||[]).slice(0,2).map((img,i)=>`
-                <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="lazy">
+                <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="eager" decoding="async">
             `).join('');
 
             el.innerHTML=`
@@ -1669,7 +1676,7 @@ filteredOffers.forEach(o=>{
             }
 
             const images=(o.images||[]).map((img,i)=>`
-                <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="lazy">
+                <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="eager" decoding="async">
             `).join('');
 
             el.innerHTML=`
