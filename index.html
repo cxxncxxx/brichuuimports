@@ -324,7 +324,7 @@ const offers=[
 {id:'di20',category:'disenador',name:'2do Lote de Perfumes de Diseñador',desc:'Perfumes de diseñador de 100 ml.',qty:20,price:514,currency:'USDT',label:'20 UNIDADES'},
 {id:'di30',category:'disenador',name:'3er Lote de Perfumes de Diseñador',desc:'Perfumes de diseñador de 100 ml.',qty:30,price:743,currency:'USDT',label:'30 UNIDADES'},
 
-{id:'nb01',category:'gamer',name:'ASUS TUF F16 Gaming',desc:'Intel Core 5 205H · 16GB DDR5 · SSD 512GB · NVIDIA RTX 3050 6GB · Pantalla 16” FHD+ 144Hz · FreeDOS.',qty:1,price:1029,currency:'USDT',label:'1 UNIDAD',images:[
+{id:'nb01',category:'gamer',subtype:'notebook',name:'ASUS TUF F16 Gaming',desc:'Intel Core 5 205H · 16GB DDR5 · SSD 512GB · NVIDIA RTX 3050 6GB · Pantalla 16” FHD+ 144Hz · FreeDOS.',qty:1,price:1029,currency:'USDT',label:'1 UNIDAD',images:[
 'https://imagenes.compragamer.com/productos/notebook-gamer-asus-tuf-gaming-f16-16-fhd-ips-144hz-intel-core-5-205h-16gb-ddr5-22420-general-edfdadca-grn.jpg',
 'https://imagenes.compragamer.com/productos/notebook-gamer-asus-tuf-gaming-f16-16-fhd-ips-144hz-intel-core-5-205h-16gb-ddr5-22420-general-aafff458-grn.jpg'
 ]},
@@ -422,7 +422,7 @@ const images=(o.images||[]).slice(0,2).map((img,i)=>`
                 <div class="gamer-card">
                     <div class="card-top">
                         <span class="pill">GAMER</span>
-                        <span class="unit">NOTEBOOK GAMER</span>
+                        <span class="unit">${o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER'}</span>
                     </div>
 
                     <div class="gamer-gallery">
