@@ -153,10 +153,10 @@
 <section class="section" id="ofertas">
 <div class="section-head"><div><div class="kicker">Precios por volumen</div><h2>Ofertas disponibles</h2><p class="sub">Seleccioná el lote que te interesa y agregalo al carrito. Los precios se muestran en la moneda correspondiente.</p></div></div>
 <div class="tabs" id="filters">
-    <button class="tab active" data-filter="todos">Todas las ofertas</button>
     <button class="tab" data-filter="iphone">iPhones</button>
+    <button class="tab active" data-filter="lotes">Lotes</button>
     <button class="tab" data-filter="arabe">Perfumes árabes</button>
-    <button class="tab" data-filter="disenador">Perfumes diseñador</button>
+    <button class="tab" data-filter="disenador">Perfumes de diseñador</button>
     <button class="tab" data-filter="gamer">GAMER</button>
 </div>
 
@@ -315,14 +315,86 @@
 <script>
 
 const offers=[
-{id:'ip10',category:'iphone',name:'1er Lote de iPhones',desc:'10 iPhones surtidos. Consultá la composición y disponibilidad de modelos.',qty:10,price:4200,currency:'USDT',label:'10 UNIDADES'},
-{id:'ip20',category:'iphone',name:'2do Lote de iPhones',desc:'20 iPhones surtidos. Consultá la composición y disponibilidad de modelos.',qty:20,price:7500,currency:'USDT',label:'20 UNIDADES'},
-{id:'ar10',category:'arabe',name:'1er Lote de Perfumes Árabes',desc:'Perfumes árabes de 100 ml.',qty:10,price:257,currency:'USDT',label:'10 UNIDADES'},
-{id:'ar20',category:'arabe',name:'2do Lote de Perfumes Árabes',desc:'Perfumes árabes de 100 ml.',qty:20,price:503,currency:'USDT',label:'20 UNIDADES'},
-{id:'ar30',category:'arabe',name:'3er Lote de Perfumes Árabes',desc:'Perfumes árabes de 100 ml.',qty:30,price:571,currency:'USDT',label:'30 UNIDADES'},
-{id:'di10',category:'disenador',name:'1er Lote de Perfumes de Diseñador',desc:'Perfumes de diseñador de 100 ml.',qty:10,price:394,currency:'USDT',label:'10 UNIDADES'},
-{id:'di20',category:'disenador',name:'2do Lote de Perfumes de Diseñador',desc:'Perfumes de diseñador de 100 ml.',qty:20,price:514,currency:'USDT',label:'20 UNIDADES'},
-{id:'di30',category:'disenador',name:'3er Lote de Perfumes de Diseñador',desc:'Perfumes de diseñador de 100 ml.',qty:30,price:743,currency:'USDT',label:'30 UNIDADES'},
+    {
+        id:'ip10',
+        category:'lotes',
+        name:'1er Lote de iPhones',
+        desc:'10 iPhones surtidos. Consultá la composición y disponibilidad de modelos.',
+        qty:10,
+        price:4200,
+        currency:'USDT',
+        label:'10 UNIDADES'
+    },
+    {
+        id:'ip20',
+        category:'lotes',
+        name:'2do Lote de iPhones',
+        desc:'20 iPhones surtidos. Consultá la composición y disponibilidad de modelos.',
+        qty:20,
+        price:7500,
+        currency:'USDT',
+        label:'20 UNIDADES'
+    },
+    {
+        id:'ar10',
+        category:'lotes',
+        name:'1er Lote de Perfumes Árabes',
+        desc:'Perfumes árabes de 100 ml.',
+        qty:10,
+        price:257,
+        currency:'USDT',
+        label:'10 UNIDADES'
+    },
+    {
+        id:'ar20',
+        category:'lotes',
+        name:'2do Lote de Perfumes Árabes',
+        desc:'Perfumes árabes de 100 ml.',
+        qty:20,
+        price:503,
+        currency:'USDT',
+        label:'20 UNIDADES'
+    },
+    {
+        id:'ar30',
+        category:'lotes',
+        name:'3er Lote de Perfumes Árabes',
+        desc:'Perfumes árabes de 100 ml.',
+        qty:30,
+        price:571,
+        currency:'USDT',
+        label:'30 UNIDADES'
+    },
+    {
+        id:'di10',
+        category:'lotes',
+        name:'1er Lote de Perfumes de Diseñador',
+        desc:'Perfumes de diseñador de 100 ml.',
+        qty:10,
+        price:394,
+        currency:'USDT',
+        label:'10 UNIDADES'
+    },
+    {
+        id:'di20',
+        category:'lotes',
+        name:'2do Lote de Perfumes de Diseñador',
+        desc:'Perfumes de diseñador de 100 ml.',
+        qty:20,
+        price:514,
+        currency:'USDT',
+        label:'20 UNIDADES'
+    },
+    {
+        id:'di30',
+        category:'lotes',
+        name:'3er Lote de Perfumes de Diseñador',
+        desc:'Perfumes de diseñador de 100 ml.',
+        qty:30,
+        price:743,
+        currency:'USDT',
+        label:'30 UNIDADES'
+    },
 
 {id:'nb01',category:'gamer',subtype:'notebook',name:'ASUS TUF F16 Gaming',desc:'Intel Core 5 205H · 16GB DDR5 · SSD 512GB · NVIDIA RTX 3050 6GB · Pantalla 16” FHD+ 144Hz · FreeDOS.',qty:1,price:1029,currency:'USDT',label:'1 UNIDAD',images:[
 'https://imagenes.compragamer.com/productos/notebook-gamer-asus-tuf-gaming-f16-16-fhd-ips-144hz-intel-core-5-205h-16gb-ddr5-22420-general-edfdadca-grn.jpg',
