@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#07142c">
 <title>BRICHUU IMPORTS | Pedidos mayoristas</title>
 <link rel="icon" type="image/png" href="./logobrichuu.png">
+
+
 <style>
 :root{--navy:#07142c;--navy2:#0c2044;--blue:#287bff;--cyan:#55c7ff;--ink:#14213a;--muted:#68758b;--line:#e7edf5;--white:#fff;--bg:#f4f7fb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}button,a{font:inherit}.topbar{background:#050e20;color:#dbe8ff;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.08em}.header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);font-weight:900;letter-spacing:.06em}.brand-mark {
@@ -47,25 +49,44 @@
    BRICHUU IMPORTS - GAMER
 ================================= */
 
+/* =================================
+   BRICHUU IMPORTS - GAMER
+================================= */
+
 .gamer-card {
     overflow: hidden;
     border-radius: 16px;
 }
 
 .gamer-gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
     margin: 16px 0;
+    padding: 5px 2px 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #287bff #edf1f7;
 }
 
 .gamer-gallery img {
-    width: 100%;
-    height: 175px;
+    flex: 0 0 220px;
+    width: 220px;
+    height: 155px;
     object-fit: contain;
     background: #f5f6f8;
     border-radius: 12px;
     padding: 6px;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 520px) {
+    .gamer-gallery img {
+        flex-basis: 175px;
+        width: 175px;
+        height: 130px;
+    }
 }
 
 .gamer-info h3 {
@@ -113,13 +134,7 @@
     font-size: 25px;
     color: #1e90ff;
 }
-
-@media (max-width: 480px) {
-    .gamer-gallery img {
-        height: 125px;
-    }
-}
-
+    
 </style>
 </head>
 <body>
