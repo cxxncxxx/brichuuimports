@@ -168,92 +168,83 @@
 <div class="info-strip"><div class="info-icon">i</div><div><strong>¿Cómo funciona el pedido?</strong><p>Agregá los lotes al carrito, revisá tu selección y presioná “Continuar con la compra”. Se mostrarán los contactos de Brisa y Sara para coordinar disponibilidad, pago y entrega con alguna de ellas.</p></div></div>
 </section>
 <section class="section" id="categorias">
-<div class="section-head"><div><div class="kicker">Nuestro catálogo</div><h2>Categorías disponibles</h2><p class="sub">Trabajamos con las siguientes líneas. Los modelos de iPhone se ofrecen dentro de los lotes surtidos.</p></div></div>
-<div class="grid">
+    <div class="section-head">
+        <div>
+            <div class="kicker">Nuestro catálogo</div>
+            <h2>Categorías disponibles</h2>
+            <p class="sub">Explorá nuestros productos individuales, lotes mayoristas y equipos tecnológicos.</p>
+        </div>
+    </div>
 
-<article class="card">
-    <div class="card-top">
-        <span class="pill">FRAGANCIAS</span>
-        <span class="unit">Lotes surtidos</span>
-    </div>
-    <h3>Perfumes árabes</h3>
-    <p>Opciones de perfumería árabe para incorporar a tu negocio y reventa.</p>
-    <div class="price">Desde 257 <small>USDT</small></div>
-    <div class="card-foot">
-        <span class="unit">Lotes de 10, 20 y 30</span>
-        <button class="add" onclick="setFilter('arabe')">Ver lotes</button>
-    </div>
-</article>
+    <div class="grid">
 
-<article class="card">
-    <div class="card-top">
-        <span class="pill">FRAGANCIAS</span>
-        <span class="unit">Lotes surtidos</span>
-    </div>
-    <h3>Perfumes de diseñador</h3>
-    <p>Selección de perfumes de diseñador en presentaciones de 100 ml.</p>
-    <div class="price">Desde 394 <small>USDT</small></div>
-    <div class="card-foot">
-        <span class="unit">Lotes de 10, 20 y 30</span>
-        <button class="add" onclick="setFilter('disenador')">Ver lotes</button>
-    </div>
-</article>
+        <article class="card">
+            <div class="card-top">
+                <span class="pill">TECNOLOGÍA</span>
+                <span class="unit">Individuales</span>
+            </div>
+            <h3>iPhones</h3>
+            <p>Modelos de iPhone disponibles para consultar y comprar individualmente.</p>
+            <div class="card-foot">
+                <span class="unit">Productos individuales</span>
+                <button class="add" onclick="setFilter('iphone')">Ver iPhones</button>
+            </div>
+        </article>
 
-<article class="card">
-    <div class="card-top">
-        <span class="pill">TECNOLOGÍA</span>
-        <span class="unit">Lotes surtidos</span>
-    </div>
-    <h3>iPhones</h3>
-    <p>Modelos disponibles sujetos a composición y disponibilidad del lote.</p>
-    <div class="models">
-        <span>11</span>
-        <span>12</span>
-        <span>13</span>
-        <span>13 Pro</span>
-        <span>13 Pro Max</span>
-        <span>14</span>
-        <span>14 Pro</span>
-        <span>14 Pro Max</span>
-        <span>15</span>
-        <span>15 Pro</span>
-        <span>15 Pro Max</span>
-        <span>16</span>
-        <span>16 Pro</span>
-        <span>16 Pro Max</span>
-        <span>17</span>
-        <span>17 Pro</span>
-        <span>17 Pro Max</span>
-        <span>18 Pro</span>
-        <span>18 Pro Max</span>
-    </div>
-    <div class="price">Desde 4.200 <small>USDT</small></div>
-    <div class="card-foot">
-        <span class="unit">Lotes de 10 y 20</span>
-        <button class="add" onclick="setFilter('iphone')">Ver lotes</button>
-    </div>
-</article>
+        <article class="card">
+            <div class="card-top">
+                <span class="pill">MAYORISTA</span>
+                <span class="unit">Pedidos y encargues</span>
+            </div>
+            <h3>Lotes</h3>
+            <p>Lotes mayoristas de iPhones, perfumes árabes y perfumes de diseñador.</p>
+            <div class="card-foot">
+                <span class="unit">Todos los lotes juntos</span>
+                <button class="add" onclick="setFilter('lotes')">Ver lotes</button>
+            </div>
+        </article>
 
-<!-- NUEVA CATEGORÍA GAMER -->
-<article class="card">
-    <div class="card-top">
-        <span class="pill">GAMER</span>
-        <span class="unit">Gaming & Alto rendimiento</span>
-    </div>
-    <h3>Equipos Gamer</h3>
-    <p>Equipos seleccionados para gaming, trabajo y alto rendimiento.</p>
-    <div class="models">
-        <span>PC Gamer</span>
-        <span>Notebook Gamer</span>
-    </div>
-<div class="price">Desde 349 <small>USDT</small></div>
-    <div class="card-foot">
-        <span class="unit">PC y Notebooks</span>
-        <button class="add" onclick="setFilter('gamer')">Ver equipos</button>
-    </div>
-</article>
+        <article class="card">
+            <div class="card-top">
+                <span class="pill">FRAGANCIAS</span>
+                <span class="unit">Individuales</span>
+            </div>
+            <h3>Perfumes árabes</h3>
+            <p>Fragancias árabes disponibles individualmente para tu colección o negocio.</p>
+            <div class="card-foot">
+                <span class="unit">Productos individuales</span>
+                <button class="add" onclick="setFilter('arabe')">Ver perfumes</button>
+            </div>
+        </article>
 
-</div></section>
+        <article class="card">
+            <div class="card-top">
+                <span class="pill">FRAGANCIAS</span>
+                <span class="unit">Individuales</span>
+            </div>
+            <h3>Perfumes de diseñador</h3>
+            <p>Fragancias de diseñador disponibles individualmente.</p>
+            <div class="card-foot">
+                <span class="unit">Productos individuales</span>
+                <button class="add" onclick="setFilter('disenador')">Ver perfumes</button>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-top">
+                <span class="pill">GAMER</span>
+                <span class="unit">Gaming y rendimiento</span>
+            </div>
+            <h3>Equipos Gamer</h3>
+            <p>PC Gamer y notebooks para gaming, trabajo y alto rendimiento.</p>
+            <div class="card-foot">
+                <span class="unit">PC y Notebooks</span>
+                <button class="add" onclick="setFilter('gamer')">Ver equipos</button>
+            </div>
+        </article>
+
+    </div>
+</section>
 
 <section class="section" id="contacto">
     <div class="contact-band">
@@ -605,20 +596,20 @@ const offers=[
 }
 ];
 
-let cart={};let currentFilter='todos';
+let cart={};let currentFilter='lotes';
 const fmt=(n,c)=>c==='USDT'?n.toLocaleString('en-US')+' USDT':'$'+n.toLocaleString('es-AR');
 
 function renderOffers(){
     const grid=document.getElementById('offersGrid');
     grid.innerHTML='';
 
-    offers.filter(o=>currentFilter==='todos'||o.category===currentFilter).forEach(o=>{
+    offers.filter(o=>o.category===currentFilter).forEach(o=>{
         const el=document.createElement('article');
         el.className='card';
 
         if(o.category==='gamer'){
-const images=(o.images||[]).slice(0,2).map((img,i)=>`
-<img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="lazy">
+            const images=(o.images||[]).slice(0,2).map((img,i)=>`
+                <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="lazy">
             `).join('');
 
             el.innerHTML=`
@@ -637,8 +628,8 @@ const images=(o.images||[]).slice(0,2).map((img,i)=>`
                         <p>${o.desc}</p>
 
                         <div class="gamer-specs">
-    ${(o.specs||[]).map(spec=>`<span>${spec}</span>`).join('')}
-</div>
+                            ${(o.specs||[]).map(spec=>`<span>${spec}</span>`).join('')}
+                        </div>
 
                         <div class="gamer-price">
                             <small>PRECIO MINORISTA</small>
@@ -653,16 +644,31 @@ const images=(o.images||[]).slice(0,2).map((img,i)=>`
                 </div>
             `;
         }else{
+            let categoryName='';
+
+            if(o.category==='lotes'){
+                categoryName='LOTE MAYORISTA';
+            }else if(o.category==='iphone'){
+                categoryName='IPHONE';
+            }else if(o.category==='arabe'){
+                categoryName='PERFUME ÁRABE';
+            }else if(o.category==='disenador'){
+                categoryName='PERFUME DE DISEÑADOR';
+            }
+
             el.innerHTML=`
                 <div class="card-top">
-                    <span class="pill">${o.category==='iphone'?'IPHONES':o.category==='arabe'?'PERFUMES ÁRABES':'PERFUMES DISEÑADOR'}</span>
+                    <span class="pill">${categoryName}</span>
                     <span class="unit">${o.label}</span>
                 </div>
+
                 <h3>${o.name}</h3>
                 <p>${o.desc}</p>
+
                 <div class="price">${fmt(o.price,o.currency)}</div>
+
                 <div class="card-foot">
-                    <span class="unit">${o.qty} unidades por lote</span>
+                    <span class="unit">${o.category==='lotes'?o.qty+' unidades por lote':'Disponibilidad a consultar'}</span>
                     <button class="add" onclick="addToCart('${o.id}')">＋ Agregar</button>
                 </div>
             `;
@@ -672,7 +678,19 @@ const images=(o.images||[]).slice(0,2).map((img,i)=>`
     });
 }
 
-function setFilter(f){currentFilter=f;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));renderOffers();document.getElementById('ofertas').scrollIntoView({behavior:'smooth'})}
+function setFilter(f){
+    currentFilter=f;
+
+    document.querySelectorAll('#filters .tab').forEach(b=>{
+        b.classList.toggle('active',b.dataset.filter===f);
+    });
+
+    renderOffers();
+
+    document.getElementById('ofertas').scrollIntoView({
+        behavior:'smooth'
+    });
+}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
 function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();toast('Lote agregado al carrito')}
 function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;const area=document.getElementById('cartItems');const entries=offers.filter(o=>cart[o.id]);if(!entries.length){area.innerHTML='<div class="empty">Tu carrito está vacío.<br>Explorá las ofertas y agregá los lotes que te interesan.</div>';document.getElementById('checkout').disabled=true;document.getElementById('cartTotal').textContent='—';return}
