@@ -322,6 +322,27 @@ const offers=[
 'https://imagenes.compragamer.com/productos/notebook-gamer-asus-tuf-gaming-f16-16-fhd-ips-144hz-intel-core-5-205h-16gb-ddr5-22420-general-edfdadca-grn.jpg',
 'https://imagenes.compragamer.com/productos/notebook-gamer-asus-tuf-gaming-f16-16-fhd-ips-144hz-intel-core-5-205h-16gb-ddr5-22420-general-aafff458-grn.jpg'
 ]}
+    {
+    id:'nb02',
+    category:'gamer',
+    name:'ASUS TUF A16 Gaming',
+    desc:'AMD Ryzen 7 260 · 16GB DDR5 · SSD 1TB · NVIDIA RTX 5050 · Pantalla 16” 2.5K 165Hz · FreeDOS.',
+    qty:1,
+    price:2286,
+    currency:'USDT',
+    label:'1 UNIDAD',
+    images:[
+        'https://imagenes.compragamer.com/productos/notebook-gamer-asus-tuf-gaming-a16-16-2-5k-165hz-ryzen-7-260-16gb-ddr5-ssd-1tb-21499-general-ddb233af-grn.jpg',
+        'https://imagenes.compragamer.com/productos/notebook-gamer-asus-tuf-gaming-a16-16-2-5k-165hz-ryzen-7-260-16gb-ddr5-ssd-1tb-21499-general-1190dacc-grn.jpg'
+    ],
+    specs:[
+        'AMD Ryzen 7 260',
+        'RTX 5050',
+        '16GB DDR5',
+        'SSD 1TB',
+        '16" 2.5K 165Hz'
+    ]
+}
 ];
 
 let cart={};let currentFilter='todos';
@@ -356,12 +377,8 @@ function renderOffers(){
                         <p>${o.desc}</p>
 
                         <div class="gamer-specs">
-                            <span>Intel Core 5</span>
-                            <span>RTX 3050 6GB</span>
-                            <span>16GB DDR5</span>
-                            <span>SSD 512GB</span>
-                            <span>16" 144Hz</span>
-                        </div>
+    ${(o.specs||[]).map(spec=>`<span>${spec}</span>`).join('')}
+</div>
 
                         <div class="gamer-price">
                             <small>PRECIO MINORISTA</small>
