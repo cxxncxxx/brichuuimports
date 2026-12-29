@@ -204,74 +204,62 @@
 
     <div class="grid">
 
-        <article class="card">
-            <div class="card-top">
-                <span class="pill">TECNOLOGÍA</span>
-                <span class="unit">Individuales</span>
-            </div>
-            <h3>iPhones</h3>
-            <p>Modelos de iPhone disponibles para consultar y comprar individualmente.</p>
-            <div class="card-foot">
-                <span class="unit">Productos individuales</span>
-                <button class="add" onclick="setFilter('iphone')">Ver iPhones</button>
-            </div>
-        </article>
-
-        <article class="card">
-            <div class="card-top">
-                <span class="pill">MAYORISTA</span>
-                <span class="unit">Pedidos y encargues</span>
-            </div>
-            <h3>Lotes</h3>
-            <p>Lotes mayoristas de iPhones, perfumes árabes y perfumes de diseñador.</p>
-            <div class="card-foot">
-                <span class="unit">Todos los lotes juntos</span>
-                <button class="add" onclick="setFilter('lotes')">Ver lotes</button>
-            </div>
-        </article>
-
-        <article class="card">
-            <div class="card-top">
-                <span class="pill">FRAGANCIAS</span>
-                <span class="unit">Individuales</span>
-            </div>
-            <h3>Perfumes árabes</h3>
-            <p>Fragancias árabes disponibles individualmente para tu colección o negocio.</p>
-            <div class="card-foot">
-                <span class="unit">Productos individuales</span>
-                <button class="add" onclick="setFilter('arabe')">Ver perfumes</button>
-            </div>
-        </article>
-
-        <article class="card">
-            <div class="card-top">
-                <span class="pill">FRAGANCIAS</span>
-                <span class="unit">Individuales</span>
-            </div>
-            <h3>Perfumes de diseñador</h3>
-            <p>Fragancias de diseñador disponibles individualmente.</p>
-            <div class="card-foot">
-                <span class="unit">Productos individuales</span>
-                <button class="add" onclick="setFilter('disenador')">Ver perfumes</button>
-            </div>
-        </article>
-
-        <article class="card">
-            <div class="card-top">
-                <span class="pill">GAMER</span>
-                <span class="unit">Gaming y rendimiento</span>
-            </div>
-            <h3>Equipos Gamer</h3>
-            <p>PC Gamer y notebooks para gaming, trabajo y alto rendimiento.</p>
-            <div class="card-foot">
-                <span class="unit">PC y Notebooks</span>
-                <button class="add" onclick="setFilter('gamer')">Ver equipos</button>
-            </div>
-        </article>
-
+       ```html
+<article class="card">
+    <div class="card-top">
+        <span class="pill">MAYORISTA</span>
+        <span class="unit">Pedidos y encargues</span>
     </div>
-</section>
+    <h3>Lotes</h3>
+    <p>Lotes mayoristas de iPhones, perfumes árabes y perfumes de diseñador.</p>
+    <div class="card-foot">
+        <span class="unit">Todos los lotes juntos</span>
+        <button class="add" onclick="setFilter('lotes')">Ver lotes</button>
+    </div>
+</article>
 
+<article class="card">
+    <div class="card-top">
+        <span class="pill">FRAGANCIAS</span>
+        <span class="unit">Individuales</span>
+    </div>
+    <h3>Perfumes árabes</h3>
+    <p>Fragancias árabes disponibles individualmente para tu colección o negocio.</p>
+    <div class="card-foot">
+        <span class="unit">Productos individuales</span>
+        <button class="add" onclick="setFilter('arabe')">Ver perfumes</button>
+    </div>
+</article>
+
+<article class="card">
+    <div class="card-top">
+        <span class="pill">FRAGANCIAS</span>
+        <span class="unit">Individuales</span>
+    </div>
+    <h3>Perfumes de diseñador</h3>
+    <p>Fragancias de diseñador disponibles individualmente.</p>
+    <div class="card-foot">
+        <span class="unit">Productos individuales</span>
+        <button class="add" onclick="setFilter('disenador')">Ver perfumes</button>
+    </div>
+</article>
+
+<article class="card">
+    <div class="card-top">
+        <span class="pill">GAMER</span>
+        <span class="unit">Gaming y rendimiento</span>
+    </div>
+    <h3>Equipos Gamer</h3>
+    <p>PC Gamer y notebooks para gaming, trabajo y alto rendimiento.</p>
+    <div class="card-foot">
+        <span class="unit">PC y Notebooks</span>
+        <button class="add" onclick="setFilter('gamer')">Ver equipos</button>
+    </div>
+</article>
+
+</div>
+</section>
+    
 <section class="section" id="contacto">
     <div class="contact-band">
         <div>
@@ -1667,7 +1655,7 @@ filteredOffers.forEach(o=>{
                     </div>
                 </div>
             `;
-        }else{
+               }else{
             let categoryName='';
 
             if(o.category==='lotes'){
@@ -1680,10 +1668,18 @@ filteredOffers.forEach(o=>{
                 categoryName='PERFUME DE DISEÑADOR';
             }
 
+            const images=(o.images||[]).map((img,i)=>`
+                <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="lazy">
+            `).join('');
+
             el.innerHTML=`
                 <div class="card-top">
                     <span class="pill">${categoryName}</span>
                     <span class="unit">${o.label}</span>
+                </div>
+
+                <div class="gamer-gallery">
+                    ${images}
                 </div>
 
                 <h3>${o.name}</h3>
