@@ -148,7 +148,7 @@
 <p>Encontrá lotes de iPhones y perfumes para reventa. Elegí las ofertas disponibles, armá tu pedido y contactanos para coordinar tu compra.</p>
 <div class="hero-actions"><a class="primary" href="#ofertas">Ver ofertas <span>→</span></a><a class="secondary" href="#categorias">Explorar categorías</a></div></div>
 <div class="hero-panel"><div class="panel-label">BRICHUU IMPORTS / CATÁLOGO</div><div class="panel-title">Oportunidades para revendedores.</div>
-<div class="hero-stat"><span>iPhones surtidos</span><strong>Desde 10 unidades</strong></div><div class="hero-stat"><span>Perfumes árabes</span><strong>Lotes surtidos</strong></div><div class="hero-stat"><span>Perfumes diseñador</span><strong>Lotes surtidos</strong></div><div class="hero-stat"><span>Atención</span><strong>Directa con Brisa o Sara</strong></div></div>
+<div class="hero-stat"><span>iPhones surtidos</span><strong>Desde 10 unidades</strong></div><div class="hero-stat"><span>Perfumes árabes</span><strong>Lotes surtidos</strong></div><div class="hero-stat"><span>Perfumes diseñador</span><strong>Lotes surtidos</strong></div><div class="hero-stat"><span>Atención</span><strong>Directa con Brisa</strong></div></div>
 </div></section>
 <section class="section" id="ofertas">
 <div class="section-head"><div><div class="kicker">Precios por volumen</div><h2>Ofertas disponibles</h2><p class="sub">Seleccioná el lote que te interesa y agregalo al carrito. Los precios se muestran en la moneda correspondiente.</p></div></div>
@@ -160,13 +160,40 @@
     <button class="tab" data-filter="gamer">GAMER</button>
 </div>
 
-<div class="tabs gamer-subtabs" id="gamerSubfilters" style="display:none;">
-    <button class="tab" data-filter="gamer">Todos los productos Gamer</button>
-    <button class="tab" data-filter="notebook">Notebooks Gamer</button>
-    <button class="tab" data-filter="pc">PC Gamer</button>
-</div><div class="grid" id="offersGrid"></div>
-<div class="info-strip"><div class="info-icon">i</div><div><strong>¿Cómo funciona el pedido?</strong><p>Agregá los lotes al carrito, revisá tu selección y presioná “Continuar con la compra”. Se mostrarán los contactos de Brisa y Sara para coordinar disponibilidad, pago y entrega con alguna de ellas.</p></div></div>
+<!-- FILTRO DE PRECIOS -->
+<div style="display:flex;justify-content:flex-end;margin:15px 0;">
+    <select id="priceSort" onchange="renderOffers()" style="
+        padding:12px 16px;
+        border:1px solid #dce3ef;
+        border-radius:10px;
+        background:#fff;
+        color:#07142c;
+        font-size:14px;
+        font-weight:600;
+        cursor:pointer;
+        max-width:100%;
+    ">
+        <option value="default">Orden predeterminado</option>
+        <option value="asc">Precio: menor a mayor</option>
+        <option value="desc">Precio: mayor a menor</option>
+    </select>
+</div>
+
+<!-- PRODUCTOS -->
+<div class="grid" id="offersGrid"></div>
+
+<!-- INFORMACIÓN DEL PEDIDO -->
+<div class="info-strip">
+    <div class="info-icon">i</div>
+    <div>
+        <strong>¿Cómo funciona el pedido?</strong>
+        <p>Agregá los productos al carrito, revisá tu selección y presioná “Continuar con la compra”. Se mostrarán los datos de contacto de Brisa para coordinar disponibilidad, pago y entrega.</p>
+    </div>
+</div>
+
 </section>
+
+<!-- CATEGORÍAS -->
 <section class="section" id="categorias">
     <div class="section-head">
         <div>
@@ -251,8 +278,7 @@
         <div>
             <h2>¿Tenés una consulta?</h2>
             <p>
-                Contactate directamente con Brisa o Sara para consultar
-                disponibilidad y coordinar tu pedido mayorista.
+                Contactate directamente con Brisa para consultar disponibilidad y coordinar tu pedido.
             </p>
         </div>
 
@@ -264,47 +290,62 @@
     </div>
 </section>
 </main>
-<footer class="footer"><strong>BRICHUU IMPORTS</strong><br><br>Catálogo y pedidos mayoristas · Atención directa con Brisa o Sara</footer>
+<footer class="footer"><strong>BRICHUU IMPORTS</strong><br><br>Catálogo y pedidos mayoristas · Atención directa con Brisa</footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Tu carrito</h2><button class="close" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="total-line"><span>Total del pedido</span><span id="cartTotal">—</span></div><button class="checkout" id="checkout" onclick="showContacts()" disabled>Continuar con la compra →</button><div class="note">Los totales se separan por moneda. La compra se confirma directamente con Brisa según disponibilidad.</div></div></aside></div>
 
+<!-- MODAL DE CONTACTO -->
 <div class="modal" id="contactModal" onclick="if(event.target===this)closeContacts()">
     <div class="modal-box">
+
         <h2>¡Tu pedido está listo!</h2>
-        <p>Elegí con quién querés comunicarte para enviar y confirmar tu pedido.</p>
+        <p>Comunicate con Brisa para enviar y confirmar tu pedido.</p>
 
         <h3>Brisa</h3>
+
+        <!-- ZANGI -->
         <button class="contact-option" onclick="copyZangi('2151021193')">
-            <img src="./zangilogo.png" alt="Logo de Zangi" class="contact-logo zangi-img">
-            <span><strong>Zangi</strong><small>2151021193 · Tocar para copiar</small></span>
+            <img
+                src="./zangilogo.png"
+                alt="Logo de Zangi"
+                class="contact-logo zangi-img"
+            >
+            <span>
+                <strong>Zangi</strong>
+                <small>2151021193 · Tocar para copiar</small>
+            </span>
             <span class="arrow">›</span>
         </button>
 
-        <a class="contact-option" href="https://t.me/brichuurng" target="_blank" rel="noopener">
-            <img src="./Telegram_logo.svg.webp" alt="Logo de Telegram" class="contact-logo telegram-img">
-            <span><strong>Telegram</strong><small>@brichuurng · Chat con Brisa</small></span>
+        <!-- TELEGRAM -->
+        <a
+            class="contact-option"
+            href="https://t.me/brichuurng"
+            target="_blank"
+            rel="noopener"
+        >
+            <img
+                src="./Telegram_logo.svg.webp"
+                alt="Logo de Telegram"
+                class="contact-logo telegram-img"
+            >
+            <span>
+                <strong>Telegram</strong>
+                <small>@brichuurng · Chat con Brisa</small>
+            </span>
             <span class="arrow">›</span>
         </a>
 
-        <h3>Sara</h3>
-        <button class="contact-option" onclick="copyZangi('3796305798')">
-            <img src="./zangilogo.png" alt="Logo de Zangi" class="contact-logo zangi-img">
-            <span><strong>Zangi</strong><small>3796305798 · Tocar para copiar</small></span>
-            <span class="arrow">›</span>
+        <!-- CERRAR -->
+        <button class="modal-close" onclick="closeContacts()">
+            Volver a la tienda
         </button>
 
-        <a class="contact-option" href="https://t.me/sarigauna" target="_blank" rel="noopener">
-            <img src="./Telegram_logo.svg.webp" alt="Logo de Telegram" class="contact-logo telegram-img">
-            <span><strong>Telegram</strong><small>@sarigauna · Chat con Sara</small></span>
-            <span class="arrow">›</span>
-        </a>
-
-        <button class="modal-close" onclick="closeContacts()">Volver a la tienda</button>
     </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-
 const offers=[
     {
         id:'ip10',
@@ -603,8 +644,19 @@ function renderOffers(){
     const grid=document.getElementById('offersGrid');
     grid.innerHTML='';
 
-    offers.filter(o=>o.category===currentFilter).forEach(o=>{
-        const el=document.createElement('article');
+    const filteredOffers=offers.filter(o=>o.category===currentFilter);
+
+const priceSort=document.getElementById('priceSort');
+const sortValue=priceSort?priceSort.value:'default';
+
+if(sortValue==='asc'){
+    filteredOffers.sort((a,b)=>a.price-b.price);
+}else if(sortValue==='desc'){
+    filteredOffers.sort((a,b)=>b.price-a.price);
+}
+
+filteredOffers.forEach(o=>{
+    const el=document.createElement('article');
         el.className='card';
 
         if(o.category==='gamer'){
@@ -691,12 +743,114 @@ function setFilter(f){
         behavior:'smooth'
     });
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
-function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();toast('Lote agregado al carrito')}
-function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;const area=document.getElementById('cartItems');const entries=offers.filter(o=>cart[o.id]);if(!entries.length){area.innerHTML='<div class="empty">Tu carrito está vacío.<br>Explorá las ofertas y agregá los lotes que te interesan.</div>';document.getElementById('checkout').disabled=true;document.getElementById('cartTotal').textContent='—';return}
-area.innerHTML=entries.map(o=>`<div class="cart-item"><div><strong>${o.name}</strong><small>${o.qty} unidades · ${fmt(o.price,o.currency)} por lote</small><div class="item-actions"><button class="qty" onclick="changeQty('${o.id}',-1)">−</button><b style="font-size:12px">${cart[o.id]}</b><button class="qty" onclick="changeQty('${o.id}',1)">＋</button><button class="remove" onclick="removeItem('${o.id}')">Eliminar</button></div></div><div class="item-price">${fmt(o.price*cart[o.id],o.currency)}</div></div>`).join('');
-const totals={ARS:0,USDT:0};entries.forEach(o=>totals[o.currency]+=o.price*cart[o.id]);document.getElementById('cartTotal').textContent=[totals.ARS?fmt(totals.ARS,'ARS'):null,totals.USDT?fmt(totals.USDT,'USDT'):null].filter(Boolean).join(' + ');document.getElementById('checkout').disabled=false}
-function changeQty(id,n){cart[id]+=n;if(cart[id]<=0)delete cart[id];updateCart()}function removeItem(id){delete cart[id];updateCart()}function openCart(){updateCart();document.getElementById('cartOverlay').classList.add('show')}function closeCart(){document.getElementById('cartOverlay').classList.remove('show')}function showContacts() {
+// FILTROS DE CATEGORÍAS
+document.querySelectorAll('.tab').forEach(button => {
+    button.addEventListener('click', () => {
+        setFilter(button.dataset.filter);
+    });
+});
+
+
+// AGREGAR PRODUCTOS AL CARRITO
+function addToCart(id) {
+    cart[id] = (cart[id] || 0) + 1;
+    updateCart();
+    toast('Producto agregado al carrito');
+}
+
+
+// ACTUALIZAR CARRITO
+function updateCart() {
+    const count = Object.values(cart).reduce((a, b) => a + b, 0);
+
+    document.getElementById('cartCount').textContent = count;
+
+    const area = document.getElementById('cartItems');
+    const entries = offers.filter(o => cart[o.id]);
+
+    if (!entries.length) {
+        area.innerHTML = `
+            <div class="empty">
+                Tu carrito está vacío.<br>
+                Explorá las ofertas y agregá los productos que te interesan.
+            </div>
+        `;
+
+        document.getElementById('checkout').disabled = true;
+        document.getElementById('cartTotal').textContent = '—';
+        return;
+    }
+
+    area.innerHTML = entries.map(o => `
+        <div class="cart-item">
+            <div>
+                <strong>${o.name}</strong>
+                <small>${o.qty} unidades · ${fmt(o.price, o.currency)} por lote</small>
+
+                <div class="item-actions">
+                    <button class="qty" onclick="changeQty('${o.id}',-1)">−</button>
+                    <b style="font-size:12px">${cart[o.id]}</b>
+                    <button class="qty" onclick="changeQty('${o.id}',1)">＋</button>
+                    <button class="remove" onclick="removeItem('${o.id}')">Eliminar</button>
+                </div>
+            </div>
+
+            <div class="item-price">
+                ${fmt(o.price * cart[o.id], o.currency)}
+            </div>
+        </div>
+    `).join('');
+
+    const totals = {
+        ARS: 0,
+        USDT: 0
+    };
+
+    entries.forEach(o => {
+        totals[o.currency] += o.price * cart[o.id];
+    });
+
+    document.getElementById('cartTotal').textContent = [
+        totals.ARS ? fmt(totals.ARS, 'ARS') : null,
+        totals.USDT ? fmt(totals.USDT, 'USDT') : null
+    ].filter(Boolean).join(' + ');
+
+    document.getElementById('checkout').disabled = false;
+}
+
+
+// MODIFICAR CANTIDAD
+function changeQty(id, n) {
+    cart[id] += n;
+
+    if (cart[id] <= 0) {
+        delete cart[id];
+    }
+
+    updateCart();
+}
+
+
+// ELIMINAR PRODUCTO
+function removeItem(id) {
+    delete cart[id];
+    updateCart();
+}
+
+
+// ABRIR Y CERRAR CARRITO
+function openCart() {
+    updateCart();
+    document.getElementById('cartOverlay').classList.add('show');
+}
+
+function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('show');
+}
+
+
+// ABRIR Y CERRAR CONTACTOS
+function showContacts() {
     closeCart();
     document.getElementById('contactModal').classList.add('show');
 }
@@ -705,6 +859,8 @@ function closeContacts() {
     document.getElementById('contactModal').classList.remove('show');
 }
 
+
+// COPIAR NÚMERO DE ZANGI
 function copyZangi(numero) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(numero)
@@ -715,7 +871,26 @@ function copyZangi(numero) {
     }
 }
 
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
-renderOffers();updateCart();
+
+// NOTIFICACIONES
+function toast(msg) {
+    const t = document.getElementById('toast');
+
+    t.textContent = msg;
+    t.classList.add('show');
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        t.classList.remove('show');
+    }, 2400);
+}
+
+
+// INICIALIZAR TIENDA
+renderOffers();
+updateCart();
+
 </script>
-</body></html>
+</body>
+</html>
