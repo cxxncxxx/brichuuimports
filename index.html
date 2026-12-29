@@ -2261,7 +2261,7 @@ Pedido sujeto a confirmación de disponibilidad.
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(pedido.trim())
             .then(() => {
-                toast('¡Pedido completo copiado!');
+                toast('✓ ¡PEDIDO COPIADO! Ya podés enviarlo a Brisa.');
             })
             .catch(() => {
                 toast('No se pudo copiar. Revisá los permisos del navegador.');
