@@ -153,7 +153,6 @@
 <section class="section" id="ofertas">
 <div class="section-head"><div><div class="kicker">Precios por volumen</div><h2>Ofertas disponibles</h2><p class="sub">Seleccioná el lote que te interesa y agregalo al carrito. Los precios se muestran en la moneda correspondiente.</p></div></div>
 <div class="tabs" id="filters">
-    <button class="tab" data-filter="iphone">iPhones</button>
     <button class="tab active" data-filter="lotes">Lotes</button>
     <button class="tab" data-filter="arabe">Perfumes árabes</button>
     <button class="tab" data-filter="disenador">Perfumes de diseñador</button>
@@ -347,6 +346,979 @@
 
 <script>
 const offers=[
+              {
+        id:'dis23',
+        category:'disenador',
+        name:'Jean Paul Gaultier La Belle Le Parfum Intense',
+        desc:'Fragancia femenina oriental gourmand, intensa, dulce y sensual. Combina pera jugosa y jazmín con un fondo cálido y cremoso de vainilla y haba tonka. Una composición envolvente, ideal para ocasiones especiales.',
+        qty:1,
+        price:97,
+        currency:'USDT',
+        label:'30 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_973569-MLA93961951389_102025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_828137-MLU74136878532_012024-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '30 ml',
+            'Eau de Parfum Intense',
+            'Fragancia femenina',
+            'Aroma oriental gourmand',
+            'Pera, jazmín, vainilla y haba tonka'
+        ]
+    },
+    {
+        id:'dis22',
+        category:'disenador',
+        name:'Jean Paul Gaultier Le Beau Le Parfum',
+        desc:'Fragancia masculina intensa, amaderada y ambarada. Combina un acorde de madera de coco con la frescura del jengibre y la sensualidad del ámbar gris. Su fondo de haba tonka y sándalo aporta una terminación cremosa, cálida y envolvente.',
+        qty:1,
+        price:108,
+        currency:'USDT',
+        label:'125 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_779635-MLA121645481750_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_743796-MLA123470084407_122026-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '125 ml',
+            'Eau de Parfum Intense',
+            'Fragancia masculina',
+            'Aroma amaderado y ambarado',
+            'No recargable',
+            'Origen: Francia',
+            'Vegano y libre de crueldad animal'
+        ]
+    },
+    {
+        id:'dis21',
+        category:'disenador',
+        name:'Jean Paul Gaultier Le Male In Blue',
+        desc:'Fragancia masculina aromática y especiada. Combina lavanda azul, un intenso acorde de anís y un fondo profundo de benjuí. Una composición moderna, intensa y distintiva, presentada en una edición limitada.',
+        qty:1,
+        price:122,
+        currency:'USDT',
+        label:'125 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_682774-MLA107996807114_032026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_630242-MLA107996369088_032026-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '125 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma aromático y especiado',
+            'No recargable',
+            'Edición limitada'
+        ]
+    },
+    {
+        id:'dis20',
+        category:'disenador',
+        name:'Jean Paul Gaultier Le Beau Narcisse',
+        desc:'Fragancia masculina ambarina, almizclada y amaderada. La bergamota aporta una salida fresca, seguida por un almizcle empolvado sensual y un fondo intenso de haba tonka. Una composición elegante, cálida y envolvente.',
+        qty:1,
+        price:144,
+        currency:'USDT',
+        label:'125 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_727784-MLA108752386819_032026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_668160-MLA107988139050_032026-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '125 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma ambarino, almizclado y amaderado',
+            'No recargable',
+            'Origen: Francia'
+        ]
+    },
+    {
+        id:'dis19',
+        category:'disenador',
+        name:'Jean Paul Gaultier Le Beau Paradise Garden',
+        desc:'Fragancia masculina verde, acuática y amaderada. Combina agua de coco, higo verde y sándalo con una frescura tropical. El jengibre, la menta y el haba tonka aportan un toque especiado, cálido y envolvente.',
+        qty:1,
+        price:93,
+        currency:'USDT',
+        label:'125 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_654331-MLA124182196631_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_903307-MLA124182431835_122026-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '125 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma verde, acuático y amaderado',
+            'No recargable',
+            'Origen: España',
+            'Libre de crueldad animal'
+        ]
+    },
+    {
+        id:'dis18',
+        category:'disenador',
+        name:'Jean Paul Gaultier Le Male Le Parfum',
+        desc:'Fragancia masculina intensa, elegante y sofisticada, de perfil oriental amaderado. Abre con cardamomo especiado, continúa con un corazón aromático de lavanda e iris y termina con un fondo cálido, dulce y envolvente de vainilla.',
+        qty:1,
+        price:121,
+        currency:'USDT',
+        label:'125 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_906848-MLU72831728543_112023-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '125 ml',
+            'Eau de Parfum Intense',
+            'Fragancia masculina',
+            'Aroma oriental amaderado',
+            'No recargable',
+            'Origen: Francia',
+            'Vegano y libre de crueldad animal'
+        ]
+    },
+    {
+        id:'dis17',
+        category:'disenador',
+        name:'Versace Eros Energy',
+        desc:'Fragancia masculina cítrica, fresca y amaderada. Su salida combina bergamota italiana, naranja sanguina, lima, limón, pomelo y mandarina. En el corazón aparecen pimienta rosa, grosella negra y ámbar blanco; el fondo de pachulí, almizcle y musgo de roble aporta profundidad.',
+        qty:1,
+        price:73,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_665109-MLA80993062021_112024-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_909206-MLA80993062023_112024-F.webp'
+        ],
+        specs:[
+            'Versace',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma cítrico y amaderado'
+        ]
+    },
+    {
+        id:'dis16',
+        category:'disenador',
+        name:'Versace Eros Eau de Parfum',
+        desc:'Fragancia masculina fresca, amaderada y oriental. Combina limón y mandarina italianos, menta y manzana confitada en su salida; un corazón aromático de geranio, salvia y AmberMax. Su fondo de cedro, vetiver, pachulí, sándalo y vainilla aporta profundidad y calidez.',
+        qty:1,
+        price:109,
+        currency:'USDT',
+        label:'200 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_991242-MLA94122272098_102025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_616448-MLA101781724711_122025-F.webp'
+        ],
+        specs:[
+            'Versace',
+            '200 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma fresco, amaderado y oriental',
+            'No recargable'
+        ]
+    },      
+    {
+        id:'dis15',
+        category:'disenador',
+        name:'Versace Eros Flame',
+        desc:'Fragancia masculina cítrica, especiada y amaderada. Combina cítricos italianos, pimienta negra y romero en la salida; un corazón aromático de madera de pimienta, geranio y rosa; y un fondo cálido de pachulí, vetiver y vainilla.',
+        qty:1,
+        price:72,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_683311-MLA89602869050_082025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_760953-MLA92405594580_092025-F.webp'
+        ],
+        specs:[
+            'Versace',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma cítrico, especiado y amaderado',
+            'Recargable'
+        ]
+    },
+    {
+        id:'arab23',
+        category:'arabe',
+        name:'Afnan 9PM',
+        desc:'Fragancia masculina dulce, frutal y especiada. Combina manzana, bergamota, lavanda y canela en su salida; un corazón floral de azahar y muguete; y un fondo cálido de vainilla, haba tonka, ámbar y pachulí.',
+        qty:1,
+        price:28,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_977782-MLA121824467079_112026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_910208-MLA120072291994_112026-F.webp'
+        ],
+        specs:[
+            'Afnan',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma dulce, frutal y especiado'
+        ]
+    },
+    {
+        id:'arab22',
+        category:'arabe',
+        name:'Armaf Club de Nuit Intense Man EDP',
+        desc:'Fragancia masculina amaderada y especiada, con una salida frutal y cítrica de manzana, bergamota, grosella negra, piña y limón. Su corazón combina rosa, abedul y jazmín; el fondo de almizcle, ámbar gris, pachulí y vainilla aporta profundidad y un carácter ahumado.',
+        qty:1,
+        price:57,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_974896-MLA122040079174_122026-F.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma amaderado, cítrico y especiado'
+        ]
+    },
+    {
+        id:'arab21',
+        category:'arabe',
+        name:'Armaf Odyssey Aqua Men',
+        desc:'Fragancia masculina fresca, aromática y amaderada. Abre con pomelo, naranja y artemisa; su corazón combina lavanda y menta. El fondo de ciprés, pachulí y ambroxan aporta un acabado limpio, elegante y moderno.',
+        qty:1,
+        price:40,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_711594-MLA124548177453_122026-F.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia masculina',
+            'Aroma fresco, aromático y amaderado'
+        ]
+    },
+    {
+        id:'arab20',
+        category:'arabe',
+        name:'Armaf Odyssey Limoni Fresh Edition',
+        desc:'Fragancia unisex fresca, cítrica y acuática. Su salida combina limón, naranja dulce, bergamota y mandarina; el corazón suma jengibre, flor de azahar y notas marinas. El fondo de ámbar, almizcle y té azul aporta un cierre suave y refrescante.',
+        qty:1,
+        price:51,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_926629-MLA121813288798_122026-F.webp',
+            'https://http2.mlstatic.com/D_Q_NP_774400-MLA121814030708_122026-R.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia unisex',
+            'Aroma cítrico, fresco y acuático'
+        ]
+    },
+    {
+        id:'arab19',
+        category:'arabe',
+        name:'Armaf Odyssey Pink Pop',
+        desc:'Fragancia floral frutal, dulce y vibrante. Abre con mandarina, durazno, frambuesa, frutilla, ananá y manzana. Su corazón combina jazmín, magnolia, rosa, flor de azahar y coco; el fondo de vainilla, sándalo, almizcle y ámbar aporta una terminación cremosa y cálida.',
+        qty:1,
+        price:83,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_717968-CBT121894309481_112026-F.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia unisex',
+            'Aroma floral, frutal y dulce'
+        ]
+    },
+    {
+        id:'arab18',
+        category:'arabe',
+        name:'Flora Pura Flora Nº1',
+        desc:'Fragancia femenina chipre floral, elegante y sofisticada. Combina notas cítricas en la salida con un corazón de rosa y ylang-ylang. Su fondo de maderas, vainilla y haba tonka aporta calidez y un toque cremoso.',
+        qty:1,
+        price:99,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_979118-CBT119643382922_112026-F.webp'
+        ],
+        specs:[
+            'Flora Pura',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma chipre floral',
+            'Rosa, ylang-ylang, vainilla y haba tonka'
+        ]
+    },
+    {
+        id:'arab17',
+        category:'arabe',
+        name:'Lattafa Yara Tous',
+        desc:'Fragancia femenina tropical, frutal y dulce. Combina mango, coco y maracuyá con un corazón floral de jazmín, heliotropo y flor de azahar. Su fondo de vainilla, almizcle y cashmeran aporta una sensación cremosa y envolvente.',
+        qty:1,
+        price:43,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_974625-MLA115319977574_082026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_950131-MLA116731083119_082026-F.webp'
+        ],
+        specs:[
+            'Lattafa',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma tropical, frutal y dulce',
+            'Mango, coco, maracuyá y vainilla'
+        ]
+    },
+    {
+        id:'arab16',
+        category:'arabe',
+        name:'Rasasi Hawas Pink For Her',
+        desc:'Fragancia femenina floral gourmand, dulce y especiada. Abre con neroli egipcio, canela y nuez moscada; su corazón combina flor de naranjo, nardo y malvavisco dorado. El fondo de algodón de azúcar, vainilla y haba tonka deja una estela cálida y azucarada.',
+        qty:1,
+        price:78,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_833315-MLA90918939664_082025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_687535-MLA110513803167_042026-F.webp'
+        ],
+        specs:[
+            'Rasasi',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma floral y gourmand',
+            'Neroli, malvavisco, algodón de azúcar y vainilla'
+        ]
+    },   
+    {
+        id:'arab15',
+        category:'arabe',
+        name:'Lattafa Sakeena',
+        desc:'Fragancia femenina floral, frutal y gourmand. Combina maracuyá, mandarina y notas ozónicas con un corazón de frambuesa, rosa, flor de azahar y sal marina. Su fondo dulce de toffee, praliné, vainilla y almizcle le da un acabado cálido y envolvente.',
+        qty:1,
+        price:41,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_648706-MLA93446271591_092025-F.webp'
+        ],
+        specs:[
+            'Lattafa',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma floral, frutal y gourmand',
+            'Maracuyá, frambuesa, praliné y vainilla'
+        ]
+    },
+    {
+        id:'arab14',
+        category:'arabe',
+        name:'Afnan 9AM Dive',
+        desc:'Fragancia unisex fresca, cítrica y acuática, con una salida vibrante de limón, pimienta rosa, menta y grosella negra. Su corazón combina manzana, incienso y cedro, sobre un fondo de pachulí, jazmín, jengibre y sándalo.',
+        qty:1,
+        price:25,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_832590-MLU69720902053_052023-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_768252-MLU76785428629_062024-F.webp'
+        ],
+        specs:[
+            'Afnan',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia unisex',
+            'Aroma fresco, cítrico y acuático'
+        ]
+    },
+    {
+        id:'arab13',
+        category:'arabe',
+        name:'Rasasi Hawas Éclat For Her',
+        desc:'Fragancia femenina floral, frutal y ambarada. Abre con lichi, pera, bergamota y pistacho; su corazón combina rosa e incienso, mientras que el fondo aporta vainilla, almizcle, ámbar y maderas suaves.',
+        qty:1,
+        price:33,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_987157-MLA93962524589_102025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_977064-MLA89743787580_082025-F.webp'
+        ],
+        specs:[
+            'Rasasi',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma floral, frutal y ambarado',
+            'Lichi, pistacho, rosa y vainilla'
+        ]
+    },
+    {
+        id:'arab12',
+        category:'arabe',
+        name:'Rasasi Hawas For Her',
+        desc:'Fragancia femenina floral, frutal y amaderada. Combina granada, manzana roja y pomelo con un corazón de jazmín sambac, iris y cítricos. Su fondo de praliné, pachulí y vetiver aporta una terminación cálida y dulce.',
+        qty:1,
+        price:40,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_612826-MLA82163258905_012025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_849645-MLA106812909136_022026-F.webp'
+        ],
+        specs:[
+            'Rasasi',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma floral, frutal y amaderado',
+            'Granada, jazmín, iris y praliné'
+        ]
+    },
+    {
+        id:'arab11',
+        category:'arabe',
+        name:'Lattafa Yara Pink',
+        desc:'Fragancia femenina dulce, cremosa y floral. Combina orquídea, heliotropo y mandarina con un corazón gourmand de frutas tropicales, sobre un fondo suave de vainilla, almizcle y sándalo.',
+        qty:1,
+        price:26,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_643386-MLA108277002564_032026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_874177-MLA108276912702_032026-F.webp'
+        ],
+        specs:[
+            'Lattafa',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma dulce y floral',
+            'Vainilla, frutas tropicales y almizcle'
+        ]
+    },
+    {
+        id:'arab10',
+        category:'arabe',
+        name:'Armaf Club de Nuit Woman',
+        desc:'Fragancia femenina floral, cítrica y elegante. Combina bergamota, pomelo, durazno y naranja con un corazón de jazmín, rosa y lichi, sobre un fondo cálido de vainilla, almizcle, pachulí y vetiver.',
+        qty:1,
+        price:32,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_949786-MLA119878043180_112026-F.webp',
+            'https://http2.mlstatic.com/D_Q_NP_625441-MLA119876815454_112026-R.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma floral y cítrico',
+            'Rosa, jazmín, vainilla y almizcle'
+        ]
+    },
+    {
+        id:'arab09',
+        category:'arabe',
+        name:'Armaf Odyssey Candee',
+        desc:'Fragancia femenina frutal, dulce y gourmand. Combina durazno, frutilla y frambuesa con un corazón de caramelo, jazmín y maracuyá, sobre un fondo cálido de ámbar, pachulí y almizcle.',
+        qty:1,
+        price:41,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_739612-MLA124527423549_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_729023-MLA122646332438_122026-F.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma frutal y gourmand',
+            'Frutilla, caramelo y maracuyá'
+        ]
+    },
+    {
+        id:'arab08',
+        category:'arabe',
+        name:'Afnan 9AM Pour Femme Pink',
+        desc:'Fragancia femenina fresca, cítrica y frutal. Combina mandarina, bergamota y pomelo con un corazón de grosella negra y frambuesa, sobre un fondo suave de almizcle, naranja y ámbar.',
+        qty:1,
+        price:55,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_600233-MLA122721257274_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_804032-MLA124604390007_122026-F.webp'
+        ],
+        specs:[
+            'Afnan',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma cítrico y frutal',
+            'Frambuesa, grosella y almizcle'
+        ]
+    },
+    {
+        id:'arab07',
+        category:'arabe',
+        name:'Lattafa Yara Candy',
+        desc:'Fragancia femenina frutal, floral y gourmand. Combina mandarina verde y grosella negra con un corazón de caramelo de frutilla y gardenia, sobre un fondo dulce de vainilla, sándalo, almizcle y ámbar.',
+        qty:1,
+        price:45,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_683132-MLA122411552670_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_954348-MLA122411052424_122026-F.webp'
+        ],
+        specs:[
+            'Lattafa',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma frutal y gourmand',
+            'Frutilla, vainilla y caramelo'
+        ]
+    },
+    {
+        id:'arab06',
+        category:'arabe',
+        name:'Al Oud Sublime',
+        desc:'Fragancia unisex frutal, floral y dulce. Combina manzana, lichi y rosa con un corazón de ciruela y jazmín, sobre un fondo suave de vainilla, musgo y pachulí.',
+        qty:1,
+        price:28,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_827088-MLA112350107781_052026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_872028-MLA112350678055_052026-F.webp'
+        ],
+        specs:[
+            'Al Oud',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia unisex',
+            'Manzana, lichi, vainilla y pachulí'
+        ]
+    },
+    {
+        id:'dis14',
+        category:'disenador',
+        name:'Jean Paul Gaultier Scandal Pour Homme',
+        desc:'Fragancia masculina amaderada y ambarada. Combina la frescura herbal de la salvia esclarea con la dulzura del haba tonka y un fondo profundo de vetiver.',
+        qty:1,
+        price:110,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_801075-MLA81448981319_122024-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_925332-MLA48400713020_122021-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '100 ml',
+            'Eau de Toilette',
+            'Recargable',
+            'Salvia, haba tonka y vetiver'
+        ]
+    },
+    {
+        id:'dis13',
+        category:'disenador',
+        name:'Jean Paul Gaultier Scandal Pour Homme Intense',
+        desc:'Fragancia masculina aromática, amaderada y con carácter. Combina la frescura herbal de la salvia esclarea con notas de cuero suave y un fondo cálido de vetiver.',
+        qty:1,
+        price:120,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_894831-MLA85084677413_052025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_911566-MLA84784819886_052025-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '100 ml',
+            'Eau de Parfum Intense',
+            'Aroma aromático y amaderado',
+            'Salvia, cuero y vetiver'
+        ]
+    },
+    {
+        id:'dis12',
+        category:'disenador',
+        name:'Jean Paul Gaultier Le Male Elixir',
+        desc:'Fragancia masculina intensa, cálida y ambarina. Combina lavanda y menta con la dulzura cremosa del haba tonka, miel y un fondo envolvente de benjuí con matices de vainilla y tabaco.',
+        qty:1,
+        price:143,
+        currency:'USDT',
+        label:'125 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_701711-MLA122322285286_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_650582-MLA124181812891_122026-F.webp'
+        ],
+        specs:[
+            'Jean Paul Gaultier',
+            '125 ml',
+            'Eau de Parfum',
+            'Aroma ambarino y aromático',
+            'Lavanda, haba tonka y benjuí'
+        ]
+    },
+    {
+        id:'dis11',
+        category:'disenador',
+        name:'Xerjoff Erba Pura',
+        desc:'Fragancia unisex fresca, frutal y envolvente. Combina cítricos mediterráneos con un corazón de frutas y un fondo cálido de ámbar, vainilla de Madagascar y almizcle blanco.',
+        qty:1,
+        price:308,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_812924-MLA123810412115_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_891340-MLA112693476068_062026-F.webp'
+        ],
+        specs:[
+            'Xerjoff',
+            '100 ml',
+            'Eau de Parfum',
+            'Fragancia unisex',
+            'Frutas mediterráneas, ámbar y vainilla'
+        ]
+    },
+    {
+        id:'dis10',
+        category:'disenador',
+        name:'Xerjoff Naxos',
+        desc:'Fragancia aromática, especiada y gourmand. Combina bergamota, limón y lavanda con jazmín, canela y miel, sobre un fondo cálido de tabaco, haba tonka y vainilla.',
+        qty:1,
+        price:257,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_913619-MLA123030782129_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_861194-MLA121224461194_122026-F.webp'
+        ],
+        specs:[
+            'Xerjoff',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma aromático y gourmand',
+            'Miel, tabaco y vainilla'
+        ]
+    },
+    {
+        id:'dis09',
+        category:'disenador',
+        name:'Versace Pour Homme',
+        desc:'Fragancia masculina fresca, cítrica y aromática. Combina bergamota, neroli y limón con geranio y salvia, sobre un fondo de ámbar mineral, madera de oud y cedro.',
+        qty:1,
+        price:160,
+        currency:'USDT',
+        label:'200 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_753940-MLA110215439210_052026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_930545-MLA110215439206_052026-F.webp'
+        ],
+        specs:[
+            'Versace',
+            '200 ml',
+            'Eau de Toilette',
+            'Aroma fresco y cítrico',
+            'Bergamota, neroli y cedro'
+        ]
+    },
+    {
+        id:'dis08',
+        category:'disenador',
+        name:'Dolce & Gabbana Pour Homme',
+        desc:'Fragancia masculina fresca, aromática y amaderada. Combina limón italiano y hierbas frescas con salvia, lavanda y un fondo cálido de cumarina, cashmeran y sándalo.',
+        qty:1,
+        price:149,
+        currency:'USDT',
+        label:'125 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_992330-MLU71078995143_082023-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_981248-MLU71078995145_082023-F.webp'
+        ],
+        specs:[
+            'Dolce & Gabbana',
+            '125 ml',
+            'Eau de Toilette',
+            'Aroma fresco y amaderado',
+            'Limón, lavanda y sándalo'
+        ]
+    },
+    {
+        id:'arab05',
+        category:'arabe',
+        name:'Armaf Odyssey Mandarin Sky Elixir',
+        desc:'Fragancia cítrica, dulce y especiada. Combina mandarina y naranja con lavanda, cardamomo, incienso, caramelo y haba tonka, sobre un fondo cálido de vainilla y vetiver.',
+        qty:1,
+        price:34,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_720991-MLA124323408187_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_770148-MLA122454839178_122026-F.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma cítrico y especiado',
+            'Caramelo, incienso y vainilla'
+        ]
+    },
+    {
+        id:'dis07',
+        category:'disenador',
+        name:'Valentino Born In Roma Coral Fantasy',
+        desc:'Fragancia masculina frutal, fresca y ambarada. Combina la dulzura de la manzana roja con la elegancia aromática de la salvia y un fondo cálido de tabaco.',
+        qty:1,
+        price:51,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_978670-CBT122223257764_122026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_733451-CBT122222011792_122026-F.webp'
+        ],
+        specs:[
+            'Valentino',
+            '100 ml',
+            'Eau de Toilette',
+            'Aroma frutal y ambarado',
+            'Manzana roja, salvia y tabaco'
+        ]
+    },
+    {
+        id:'dis06',
+        category:'disenador',
+        name:'Carolina Herrera La Bomba',
+        desc:'Fragancia femenina floral, frutal y ambarada. Combina la dulzura tropical de la pitaya exótica con peonía cereza, frangipani rojo y un cálido fondo de vainilla solar.',
+        qty:1,
+        price:72,
+        currency:'USDT',
+        label:'80 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_702072-MLA120262847615_102026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_682674-MLA92413569796_092025-F.webp'
+        ],
+        specs:[
+            'Carolina Herrera',
+            '80 ml',
+            'Eau de Parfum',
+            'Aroma floral y frutal',
+            'Pitaya, peonía y vainilla'
+        ]
+    },
+    {
+        id:'dis05',
+        category:'disenador',
+        name:'Dior Sauvage Eau de Toilette',
+        desc:'Fragancia fresca, cítrica y amaderada. Combina la bergamota de Calabria y la pimienta de Sichuan con ambroxan, elemí y maderas ambarinas.',
+        qty:1,
+        price:224,
+        currency:'USDT',
+        label:'200 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_674992-MLA80283637649_102024-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_757258-MLA74782718329_022024-F.webp'
+        ],
+        specs:[
+            'Dior',
+            '200 ml',
+            'Eau de Toilette',
+            'Recargable',
+            'Aroma fresco y amaderado'
+        ]
+    }, 
+    {
+        id:'dis04',
+        category:'disenador',
+        name:'Prada Paradoxe Intense',
+        desc:'Fragancia floral, ambarina y amaderada. Combina la delicadeza del jazmín y el neroli con la calidez del ámbar, la vainilla y el almizcle blanco.',
+        qty:1,
+        price:57,
+        currency:'USDT',
+        label:'90 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_652688-MLU74565742055_022024-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_966827-MLA110231619887_042026-F.webp'
+        ],
+        specs:[
+            'Prada',
+            '90 ml',
+            'Eau de Parfum',
+            'Aroma floral y ambarino',
+            'Jazmín, ámbar y vainilla'
+        ]
+    },
+    {
+        id:'dis03',
+        category:'disenador',
+        name:'Azzaro The Most Wanted Parfum',
+        desc:'Fragancia intensa, cálida y dulce. Combina el toque especiado del jengibre rojo con maderas cálidas, caramelo y vainilla Bourbon.',
+        qty:1,
+        price:48,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_823307-CBT122258438383_112026-F.webp'
+        ],
+        specs:[
+            'Azzaro',
+            '100 ml',
+            'Parfum',
+            'Aroma dulce y especiado',
+            'Jengibre rojo y vainilla Bourbon'
+        ]
+    }, 
+    {
+        id:'dis02',
+        category:'disenador',
+        name:'Versace Dylan Blue Pour Homme',
+        desc:'Fragancia aromática, fresca y amaderada. Combina notas acuáticas y cítricas de bergamota y pomelo con pimienta negra, pachulí, almizcle e incienso.',
+        qty:1,
+        price:182,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_933219-MLA117870173158_102026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_961543-MLA98197725122_112025-F.webp'
+        ],
+        specs:[
+            'Versace',
+            '100 ml',
+            'Eau de Toilette',
+            'Aroma fresco y amaderado',
+            'Bergamota, pachulí y almizcle'
+        ]
+    },  
+    {
+        id:'arab04',
+        category:'arabe',
+        name:'Armaf Odyssey Mandarin Sky Limited Edition',
+        desc:'Fragancia cítrica, dulce y amaderada. Combina mandarina y naranja con un corazón de caramelo y haba tonka, sobre un fondo de vetiver, cedro y ambroxan.',
+        qty:1,
+        price:26,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_728285-MLA124708878905_122026-F.webp'
+        ],
+        specs:[
+            'Armaf',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma cítrico y dulce',
+            'Mandarina, caramelo y haba tonka'
+        ]
+    },      
+    {
+        id:'dis01',
+        category:'disenador',
+        name:'Rabanne Invictus Victory Elixir',
+        desc:'Fragancia intensa, cálida y envolvente. Combina la dulzura de la haba tonka con un corazón de incienso ahumado y un fondo de maderas opulentas.',
+        qty:1,
+        price:229,
+        currency:'USDT',
+        label:'200 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_681061-MLU72877250175_112023-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_960608-MLA98116719549_112025-F.webp'
+        ],
+        specs:[
+            'Rabanne',
+            '200 ml',
+            'Parfum Intense',
+            'Aroma dulce y ahumado',
+            'Haba tonka, incienso y maderas'
+        ]
+    },  
+    {
+        id:'arab03',
+        category:'arabe',
+        name:'Lattafa Khamrah Dukhan',
+        desc:'Fragancia intensa, cálida y ahumada. Combina especias y mandarina con incienso, tabaco, ámbar y un fondo dulce de praliné y haba tonka.',
+        qty:1,
+        price:35,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_767747-MLA115815710849_082026-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_916904-MLA119315335928_112026-F.webp'
+        ],
+        specs:[
+            'Lattafa',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma especiado y ahumado',
+            'Tabaco, ámbar y praliné'
+        ]
+    },
+    {
+        id:'arab02',
+        category:'arabe',
+        name:'French Avenue Liquid Brun',
+        desc:'Fragancia cálida, dulce y especiada. Combina canela y cardamomo con vainilla Bourbon, praliné y notas amaderadas.',
+        qty:1,
+        price:47,
+        currency:'USDT',
+        label:'100 ML',
+        images:[
+            'https://http2.mlstatic.com/D_NQ_NP_2X_878192-MLA92798715507_092025-F.webp',
+            'https://http2.mlstatic.com/D_NQ_NP_2X_928897-MLA121638306963_112026-F.webp'
+        ],
+        specs:[
+            'French Avenue',
+            '100 ml',
+            'Eau de Parfum',
+            'Aroma dulce y especiado',
+            'Vainilla Bourbon y praliné'
+        ]
+    }    
+    {
+        id:'arab01',
+        category:'arabe',
+        name:'Lattafa Asad Bourbon',
+        desc:'Fragancia cálida, dulce y especiada. Combina ciruela Mirabel, lavanda, cacao, nuez moscada y vainilla Bourbon.',
+        qty:1,
+        price:56,
+        currency:'USDT',
+        label:'98 ML',
+        images:[
+            'https://i.pinimg.com/736x/05/cf/33/05cf338e7f34a4ffde66e78cb10561b6.jpg'
+        ],
+        specs:[
+            'Lattafa',
+            '98 ml',
+            'Eau de Parfum',
+            'Aroma dulce y especiado',
+            'Cacao y vainilla'
+        ]
+    },
     {
         id:'ip10',
         category:'lotes',
