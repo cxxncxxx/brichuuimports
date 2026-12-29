@@ -59,33 +59,24 @@
 }
 
 .gamer-gallery {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
     margin: 16px 0;
-    padding: 5px 2px 12px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: #287bff #edf1f7;
 }
 
 .gamer-gallery img {
-    flex: 0 0 220px;
-    width: 220px;
-    height: 155px;
+    width: 100%;
+    height: 145px;
     object-fit: contain;
     background: #f5f6f8;
     border-radius: 12px;
-    padding: 6px;
-    scroll-snap-align: start;
+    padding: 8px;
 }
 
 @media (max-width: 520px) {
     .gamer-gallery img {
-        flex-basis: 175px;
-        width: 175px;
-        height: 130px;
+        height: 135px;
     }
 }
 
@@ -423,8 +414,8 @@ function renderOffers(){
         el.className='card';
 
         if(o.category==='gamer'){
-            const images=(o.images||[]).map((img,i)=>`
-                <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="lazy">
+const images=(o.images||[]).slice(0,2).map((img,i)=>`
+<img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="lazy">
             `).join('');
 
             el.innerHTML=`
