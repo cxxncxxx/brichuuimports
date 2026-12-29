@@ -369,6 +369,60 @@
     font-size: 25px;
     color: #1e90ff;
 }
+
+/* CARRITO MÁS COMPACTO */
+.drawer {
+    width: min(430px, 100%);
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.drawer-head {
+    padding-bottom: 10px;
+}
+
+.cart-items {
+    flex: none;
+    max-height: 28vh;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.cart-item {
+    padding: 10px 0;
+}
+
+.cart-form {
+    gap: 8px;
+    padding: 12px 0;
+}
+
+.cart-form input,
+.cart-form select {
+    padding: 8px 10px;
+}
+
+.cart-form textarea {
+    min-height: 48px;
+}
+
+.cart-bottom {
+    padding-top: 12px;
+}
+
+@media (max-height: 800px) {
+    .cart-items {
+        max-height: 22vh;
+    }
+
+    .cart-form {
+        gap: 6px;
+    }
+
+    .cart-form label {
+        gap: 4px;
+    }
+}
     
 </style>
     
