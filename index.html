@@ -423,7 +423,34 @@
         gap: 4px;
     }
 }
-    
+
+    /* NOTIFICACIÓN DE PEDIDO COPIADO */
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #07142c;
+    color: #ffffff;
+    padding: 15px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 30px #0004;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s ease;
+    text-align: center;
+    width: max-content;
+    max-width: calc(100% - 40px);
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
 </style>
     
 <link rel="preconnect" href="https://http2.mlstatic.com">
