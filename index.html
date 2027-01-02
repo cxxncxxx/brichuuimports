@@ -568,18 +568,20 @@
     box-shadow: 0 0 0 3px rgba(40,123,255,.12);
 }
 
-/* GALERÍA DE ROPA: DOS IMÁGENES POR FILA */
-.ropa-gallery {
+/* GALERÍA DE ROPA: SIEMPRE 2 IMÁGENES POR FILA */
+.gamer-gallery.ropa-gallery {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
     gap: 10px !important;
     width: 100% !important;
     margin: 14px 0 20px !important;
 }
 
-.ropa-gallery img {
+.gamer-gallery.ropa-gallery img {
     display: block !important;
     width: 100% !important;
+    max-width: 100% !important;
     height: 190px !important;
     object-fit: contain !important;
     background: #f5f6f8 !important;
@@ -589,11 +591,11 @@
 }
 
 @media (max-width: 600px) {
-    .ropa-gallery {
+    .gamer-gallery.ropa-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
-    .ropa-gallery img {
+    .gamer-gallery.ropa-gallery img {
         height: 155px !important;
     }
 }
