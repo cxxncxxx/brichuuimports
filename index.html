@@ -633,8 +633,8 @@
     <button class="tab active" data-filter="lotes">Lotes</button>
     <button class="tab" data-filter="arabe">Perfumes árabes</button>
     <button class="tab" data-filter="disenador">Perfumes de diseñador</button>
-    <button class="tab" data-filter="gamer">GAMER</button>
-    <button class="tab" data-filter="ropa">ROPA</button>
+    <button class="tab" data-filter="gamer">Gamer</button>
+    <button class="tab" data-filter="ropa">Ropa</button>
 </div>
 
 <!-- SUBCATEGORÍAS DE ROPA -->
@@ -733,7 +733,7 @@
 
 <article class="card">
     <div class="card-top">
-        <span class="pill">GAMER</span>
+        <span class="pill">Gamer</span>
         <span class="unit">Gaming y rendimiento</span>
     </div>
     <h3>Equipos Gamer</h3>
@@ -2225,7 +2225,7 @@ filteredOffers.forEach(o=>{
             el.innerHTML=`
                 <div class="gamer-card">
                     <div class="card-top">
-                        <span class="pill">${o.category==='ropa'?'ROPA':'GAMER'}</span>
+                        <span class="pill">${o.category==='ropa'?'Ropa':'Gamer'}</span>
                         <span class="unit">${o.category==='ropa'?o.subcategory.toUpperCase():(o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER')}</span>
                     </div>
 
