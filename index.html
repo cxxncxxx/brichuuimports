@@ -667,68 +667,49 @@
 }
 
     /* CORRECCIÓN DEFINITIVA DE GALERÍA ROPA */
+/* GALERÍA DE ROPA EN CUADRÍCULA */
 .ropa-gallery{
-    display:flex !important;
-    flex-direction:column !important;
-    grid-template-columns:none !important;
-    width:100% !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
     gap:10px !important;
+    width:100% !important;
+    margin:14px 0 !important;
 }
 
-.ropa-gallery .ropa-main-container{
-    display:flex !important;
+.ropa-main-container{
+    display:none !important;
+}
+
+.ropa-thumbnails{
+    display:contents !important;
+}
+
+.ropa-thumb{
+    display:block !important;
     width:100% !important;
-    height:280px !important;
-    overflow:hidden !important;
-    background:#f5f6f8 !important;
+    height:210px !important;
+    padding:5px !important;
+    border:1px solid #e2e6ed !important;
     border-radius:12px !important;
-}
-
-.ropa-gallery img.ropa-main-image{
-    display:block !important;
-    width:100% !important;
-    height:100% !important;
-    max-height:100% !important;
-    object-fit:contain !important;
-    padding:10px !important;
-}
-
-.ropa-gallery .ropa-thumbnails{
-    display:flex !important;
-    flex-direction:row !important;
-    width:100% !important;
-    gap:8px !important;
-    overflow-x:auto !important;
-}
-
-.ropa-gallery button.ropa-thumb{
-    display:block !important;
-    flex:0 0 68px !important;
-    width:68px !important;
-    height:76px !important;
-    padding:3px !important;
+    background:#f5f6f8 !important;
     overflow:hidden !important;
-    border:2px solid transparent !important;
-    border-radius:9px !important;
-    background:#f3f5f8 !important;
 }
 
-.ropa-gallery button.ropa-thumb.active{
-    border-color:#287bff !important;
-}
-
-.ropa-gallery button.ropa-thumb img{
+.ropa-thumb img{
     display:block !important;
     width:100% !important;
     height:100% !important;
-    max-height:100% !important;
     object-fit:contain !important;
     padding:0 !important;
 }
 
+.ropa-thumb.active{
+    border-color:#e2e6ed !important;
+}
+
 @media(max-width:600px){
-    .ropa-gallery .ropa-main-container{
-        height:220px !important;
+    .ropa-thumb{
+        height:170px !important;
     }
 }
 </style>
