@@ -595,6 +595,76 @@
         height:190px !important;
     }
 }
+
+/* GALERÍA COMPACTA DE ROPA */
+.ropa-gallery{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px !important;
+    width:100%;
+    margin:12px 0 18px;
+}
+
+.ropa-main-container{
+    width:100%;
+    height:300px;
+    background:#f5f6f8;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.ropa-main-image{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+.ropa-thumbnails{
+    display:flex;
+    gap:9px;
+    overflow-x:auto;
+    padding:3px 2px 8px;
+    scrollbar-width:thin;
+}
+
+.ropa-thumb{
+    flex:0 0 76px;
+    width:76px;
+    height:82px;
+    padding:3px;
+    border:2px solid transparent;
+    border-radius:9px;
+    background:#f3f5f8;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.ropa-thumb.active{
+    border-color:#287bff;
+}
+
+.ropa-thumb img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+@media(max-width:600px){
+    .ropa-main-container{
+        height:230px;
+    }
+
+    .ropa-thumb{
+        flex-basis:65px;
+        width:65px;
+        height:72px;
+    }
+}
     
 </style>
     
@@ -2362,6 +2432,26 @@ let cart={};let currentFilter='lotes';
     let currentRopaSubfilter = 'todas';
 const fmt=(n,c)=>c==='USDT'?n.toLocaleString('en-US')+' USDT':'$'+n.toLocaleString('es-AR');
 
+function changeRopaImage(id, index) {
+    const product = offers.find(o => o.id === id);
+
+    if (!product || !product.images || !product.images[index]) {
+        return;
+    }
+
+    const mainImage = document.getElementById(`ropa-main-${id}`);
+
+    if (!mainImage) return;
+
+    mainImage.src = product.images[index];
+
+    const gallery = mainImage.closest('.ropa-gallery');
+
+    gallery.querySelectorAll('.ropa-thumb').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === index);
+    });
+}
+    
 function renderOffers(){
     const grid=document.getElementById('offersGrid');
     grid.innerHTML='';
@@ -2400,9 +2490,37 @@ filteredOffers.forEach(o=>{
                         <span class="unit">${o.category==='ropa'?o.subcategory.toUpperCase():(o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER')}</span>
                     </div>
 
-                    <div class="gamer-gallery ${o.category==='ropa'?'ropa-gallery':''}">
-                        ${images}
-                    </div>
+                   ${o.category==='ropa' ? `
+    <div class="ropa-gallery">
+
+        <div class="ropa-main-container">
+            <img
+                id="ropa-main-${o.id}"
+                class="ropa-main-image"
+                src="${o.images[0]}"
+                alt="${o.name}"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="ropa-thumbnails">
+            ${o.images.map((img,index)=>`
+                <button
+                    type="button"
+                    class="ropa-thumb ${index===0?'active':''}"
+                    onclick="changeRopaImage('${o.id}',${index})"
+                >
+                    <img src="${img}" loading="lazy" alt="${o.name}">
+                </button>
+            `).join('')}
+        </div>
+
+    </div>
+` : `
+    <div class="gamer-gallery">
+        ${images}
+    </div>
+`}
 
                     <div class="gamer-info">
                         <h3>${o.name}</h3>
