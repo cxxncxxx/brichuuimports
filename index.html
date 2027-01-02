@@ -665,7 +665,72 @@
         height:72px;
     }
 }
-    
+
+    /* CORRECCIÓN DEFINITIVA DE GALERÍA ROPA */
+.ropa-gallery{
+    display:flex !important;
+    flex-direction:column !important;
+    grid-template-columns:none !important;
+    width:100% !important;
+    gap:10px !important;
+}
+
+.ropa-gallery .ropa-main-container{
+    display:flex !important;
+    width:100% !important;
+    height:280px !important;
+    overflow:hidden !important;
+    background:#f5f6f8 !important;
+    border-radius:12px !important;
+}
+
+.ropa-gallery img.ropa-main-image{
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+    padding:10px !important;
+}
+
+.ropa-gallery .ropa-thumbnails{
+    display:flex !important;
+    flex-direction:row !important;
+    width:100% !important;
+    gap:8px !important;
+    overflow-x:auto !important;
+}
+
+.ropa-gallery button.ropa-thumb{
+    display:block !important;
+    flex:0 0 68px !important;
+    width:68px !important;
+    height:76px !important;
+    padding:3px !important;
+    overflow:hidden !important;
+    border:2px solid transparent !important;
+    border-radius:9px !important;
+    background:#f3f5f8 !important;
+}
+
+.ropa-gallery button.ropa-thumb.active{
+    border-color:#287bff !important;
+}
+
+.ropa-gallery button.ropa-thumb img{
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    max-height:100% !important;
+    object-fit:contain !important;
+    padding:0 !important;
+}
+
+@media(max-width:600px){
+    .ropa-gallery .ropa-main-container{
+        height:220px !important;
+    }
+}
 </style>
     
 <link rel="preconnect" href="https://http2.mlstatic.com">
