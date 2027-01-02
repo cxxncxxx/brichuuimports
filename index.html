@@ -451,6 +451,70 @@
     visibility: visible;
     transform: translateX(-50%) translateY(0);
 }
+
+/* SELECTOR DE COLORES EN PRODUCTOS */
+.clothing-colors{
+    margin-top:14px;
+    padding:12px;
+    background:#f4f7fc;
+    border:1px solid #e1e8f3;
+    border-radius:12px;
+}
+
+.clothing-colors strong{
+    display:block;
+    font-size:13px;
+    color:#07142c;
+    margin-bottom:10px;
+}
+
+.color-option{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:7px 0;
+    border-bottom:1px solid #e1e8f3;
+}
+
+.color-option:last-child{
+    border-bottom:none;
+}
+
+.color-option label{
+    font-size:13px;
+    font-weight:600;
+    color:#26364d;
+}
+
+.color-option input{
+    width:70px;
+    padding:7px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    text-align:center;
+    font-size:14px;
+}
+
+/* VARIANTES DENTRO DEL CARRITO */
+.cart-color-list{
+    margin-top:10px;
+}
+
+.cart-color-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:6px 0;
+    font-size:13px;
+    border-bottom:1px solid #e8edf5;
+}
+
+.cart-color-row .item-actions{
+    margin:0;
+}
+
 </style>
     
 <link rel="preconnect" href="https://http2.mlstatic.com">
@@ -489,6 +553,17 @@
     <button class="tab" data-filter="arabe">Perfumes árabes</button>
     <button class="tab" data-filter="disenador">Perfumes de diseñador</button>
     <button class="tab" data-filter="gamer">GAMER</button>
+    <button class="tab" data-filter="ropa">ROPA</button>
+</div>
+
+<!-- SUBCATEGORÍAS DE ROPA -->
+<div class="tabs" id="ropaSubfilters" style="display:none;">
+    <button class="tab active" data-subfilter="todas">Todas</button>
+    <button class="tab" data-subfilter="conjuntos">Conjuntos</button>
+    <button class="tab" data-subfilter="remeras">Remeras</button>
+    <button class="tab" data-subfilter="pantalones">Pantalones</button>
+    <button class="tab" data-subfilter="buzos">Buzos</button>
+    <button class="tab" data-subfilter="chombas">Chombas</button>
 </div>
 
 <!-- FILTRO DE PRECIOS -->
@@ -751,6 +826,24 @@
 <script>
 const offers=[
               {
+    id:'ropa-buzo01',
+    category:'ropa',
+    subcategory:'buzos',
+    name:'Buzo Masculino Media Cremallera',
+    desc:'Buzo corto de estilo americano con cuello solapa y media cremallera. Diseño casual, moderno y versátil.',
+    qty:1,
+    price:18.3,
+    currency:'USDT',
+    label:'PRECIO MINORISTA',
+    images:[
+        'https://img.kwcdn.com/product/fancy/43f5ed28-45a0-4375-9635-068c9c6526c1.jpg?imageMogr2/format/avif/quality/70/thumbnail/800x9999%3E',
+        'https://img.kwcdn.com/product/fancy/ce85f942-e01a-4c4f-9525-0658f886dffd.jpg?imageMogr2/format/avif/quality/70/thumbnail/800x9999%3E',
+        'https://img.kwcdn.com/product/fancy/f4ab3a7e-976f-46bc-a13a-fe274a521a6e.jpg?imageMogr2/format/avif/quality/70/thumbnail/800x9999%3E'
+    ],
+    colors:['Azul Marino','Negro','Gris Claro'],
+    sizes:['S','M','L','XL','XXL']
+},
+    {
         id:'dis23',
         category:'disenador',
         name:'Jean Paul Gaultier La Belle Le Parfum Intense',
@@ -2014,14 +2107,22 @@ const offers=[
 ];
 
 let cart={};let currentFilter='lotes';
+    let currentRopaSubfilter = 'todas';
 const fmt=(n,c)=>c==='USDT'?n.toLocaleString('en-US')+' USDT':'$'+n.toLocaleString('es-AR');
 
 function renderOffers(){
     const grid=document.getElementById('offersGrid');
     grid.innerHTML='';
 
-    const filteredOffers=offers.filter(o=>o.category===currentFilter);
-
+const filteredOffers = offers.filter(o =>
+    o.category === currentFilter &&
+    (
+        currentFilter !== 'ropa' ||
+        currentRopaSubfilter === 'todas' ||
+        o.subcategory === currentRopaSubfilter
+    )
+);
+    
 const priceSort=document.getElementById('priceSort');
 const sortValue=priceSort?priceSort.value:'default';
 
@@ -2035,16 +2136,16 @@ filteredOffers.forEach(o=>{
     const el=document.createElement('article');
         el.className='card';
 
-        if(o.category==='gamer'){
-            const images=(o.images||[]).slice(0,2).map((img,i)=>`
+        if(o.category==='gamer' || o.category==='ropa'){
+            const images=(o.images||[]).slice(0,o.category==='ropa'?10:2).map((img,i)=>`
                 <img src="${img}" alt="${o.name} - Imagen ${i+1}" loading="eager" decoding="async">
             `).join('');
 
             el.innerHTML=`
                 <div class="gamer-card">
                     <div class="card-top">
-                        <span class="pill">GAMER</span>
-                        <span class="unit">${o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER'}</span>
+                        <span class="pill">${o.category==='ropa'?'ROPA':'GAMER'}</span>
+                        <span class="unit">${o.category==='ropa'?o.subcategory.toUpperCase():(o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER')}</span>
                     </div>
 
                     <div class="gamer-gallery">
@@ -2056,8 +2157,53 @@ filteredOffers.forEach(o=>{
                         <p>${o.desc}</p>
 
                         <div class="gamer-specs">
-                            ${(o.specs||[]).map(spec=>`<span>${spec}</span>`).join('')}
+                        ${(o.specs||[]).map(spec=>`<span>${spec}</span>`).join('')}
                         </div>
+
+                        ${o.category==='ropa' && o.sizes ? `
+                        <div class="gamer-specs">
+                        <span>Talles: ${o.sizes.join(' / ')}</span>
+                        </div>
+                        ` : ''}
+
+                        ${o.category==='ropa' && o.colors && o.sizes ? `
+    <div class="clothing-colors">
+        <strong>Elegí cantidades por color y talle:</strong>
+
+        <div class="variant-table-wrap">
+            <table class="variant-table">
+                <thead>
+                    <tr>
+                        <th>Color</th>
+                        ${o.sizes.map(size=>`
+                            <th>${size}</th>
+                        `).join('')}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${o.colors.map((color,colorIndex)=>`
+                        <tr>
+                            <th>${color}</th>
+
+                            ${o.sizes.map((size,sizeIndex)=>`
+                                <td>
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        value="0"
+                                        id="variant-${o.id}-${colorIndex}-${sizeIndex}"
+                                        data-variant-qty
+                                    >
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
+        </div>
+    </div>
+` : ''}
 
                         <div class="gamer-price">
                             <small>PRECIO MINORISTA</small>
@@ -2065,8 +2211,8 @@ filteredOffers.forEach(o=>{
                         </div>
 
                         <div class="card-foot">
-                            <span class="unit">Disponibilidad a consultar</span>
-                            <button class="add" onclick="addToCart('${o.id}')">＋ Agregar</button>
+                            <span class="unit">${o.category==='ropa'?'Precio minorista':'Disponibilidad a consultar'}</span>
+                            <button class="add" onclick="addProductToCart('${o.id}')">＋ Agregar</button>
                         </div>
                     </div>
                 </div>
@@ -2121,6 +2267,16 @@ function setFilter(f){
         b.classList.toggle('active',b.dataset.filter===f);
     });
 
+    const subfilters=document.getElementById('ropaSubfilters');
+
+    subfilters.style.display = f === 'ropa' ? 'flex' : 'none';
+
+    currentRopaSubfilter='todas';
+
+    document.querySelectorAll('#ropaSubfilters .tab').forEach(b=>{
+        b.classList.toggle('active',b.dataset.subfilter==='todas');
+    });
+
     renderOffers();
 
     document.getElementById('ofertas').scrollIntoView({
@@ -2128,18 +2284,88 @@ function setFilter(f){
     });
 }
 // FILTROS DE CATEGORÍAS
-document.querySelectorAll('.tab').forEach(button => {
+document.querySelectorAll('#filters .tab').forEach(button => {
     button.addEventListener('click', () => {
         setFilter(button.dataset.filter);
     });
 });
 
+document.querySelectorAll('#ropaSubfilters .tab').forEach(button => {
+    button.addEventListener('click', () => {
+        currentRopaSubfilter = button.dataset.subfilter;
+
+        document.querySelectorAll('#ropaSubfilters .tab').forEach(b => {
+            b.classList.toggle('active', b === button);
+        });
+
+        renderOffers();
+    });
+});
 
 // AGREGAR PRODUCTOS AL CARRITO
 function addToCart(id) {
     cart[id] = (cart[id] || 0) + 1;
     updateCart();
     toast('Producto agregado al carrito');
+}
+
+
+// AGREGAR PRODUCTOS CON VARIANTES DE COLOR
+function addProductToCart(id) {
+    const product = offers.find(o => o.id === id);
+
+    if (!product || product.category !== 'ropa' || !product.colors || !product.sizes) {
+        addToCart(id);
+        return;
+    }
+
+    const selectedVariants = {};
+    let totalQuantity = 0;
+
+    product.colors.forEach((color, colorIndex) => {
+        product.sizes.forEach((size, sizeIndex) => {
+            const input = document.getElementById(
+                `variant-${id}-${colorIndex}-${sizeIndex}`
+            );
+
+            const quantity = Math.max(0, parseInt(input?.value) || 0);
+
+            if (quantity > 0) {
+                const variantName = `${color} - Talle ${size}`;
+                selectedVariants[variantName] = quantity;
+                totalQuantity += quantity;
+            }
+        });
+    });
+
+    if (totalQuantity === 0) {
+        toast('Elegí al menos un color, talle y cantidad');
+        return;
+    }
+
+    cart[id] = (cart[id] || 0) + totalQuantity;
+
+    if (!window.cartColors) window.cartColors = {};
+    if (!window.cartColors[id]) window.cartColors[id] = {};
+
+    Object.entries(selectedVariants).forEach(([variant, quantity]) => {
+        window.cartColors[id][variant] =
+            (window.cartColors[id][variant] || 0) + quantity;
+    });
+
+    // LIMPIAR SELECTORES
+    product.colors.forEach((color, colorIndex) => {
+        product.sizes.forEach((size, sizeIndex) => {
+            const input = document.getElementById(
+                `variant-${id}-${colorIndex}-${sizeIndex}`
+            );
+
+            if (input) input.value = 0;
+        });
+    });
+
+    updateCart();
+    toast('¡Prendas agregadas al carrito!');
 }
 
 
@@ -2165,25 +2391,48 @@ function updateCart() {
         return;
     }
 
-    area.innerHTML = entries.map(o => `
-        <div class="cart-item">
-            <div>
-                <strong>${o.name}</strong>
-                <small>${o.qty} unidades · ${fmt(o.price, o.currency)} por lote</small>
+    area.innerHTML = entries.map(o => {
+        const variants = window.cartColors?.[o.id] || {};
+        const hasVariants = o.category === 'ropa' && Object.keys(variants).length > 0;
 
-                <div class="item-actions">
-                    <button class="qty" onclick="changeQty('${o.id}',-1)">−</button>
-                    <b style="font-size:12px">${cart[o.id]}</b>
-                    <button class="qty" onclick="changeQty('${o.id}',1)">＋</button>
+        return `
+            <div class="cart-item">
+                <div>
+                    <strong>${o.name}</strong>
+
+                    ${hasVariants ? `
+                        <div class="cart-color-list">
+                            ${Object.entries(variants).map(([variant, quantity]) => `
+                                <div class="cart-color-row">
+                                    <span>${variant}</span>
+
+                                    <div class="item-actions">
+                                        <button class="qty" onclick="changeColorQty('${o.id}','${variant}',-1)">−</button>
+                                        <b style="font-size:12px">${quantity}</b>
+                                        <button class="qty" onclick="changeColorQty('${o.id}','${variant}',1)">＋</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <small>${o.qty} unidades · ${fmt(o.price, o.currency)} por lote</small>
+
+                        <div class="item-actions">
+                            <button class="qty" onclick="changeQty('${o.id}',-1)">−</button>
+                            <b style="font-size:12px">${cart[o.id]}</b>
+                            <button class="qty" onclick="changeQty('${o.id}',1)">＋</button>
+                        </div>
+                    `}
+
                     <button class="remove" onclick="removeItem('${o.id}')">Eliminar</button>
                 </div>
-            </div>
 
-            <div class="item-price">
-                ${fmt(o.price * cart[o.id], o.currency)}
+                <div class="item-price">
+                    ${fmt(o.price * cart[o.id], o.currency)}
+                </div>
             </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 
     const totals = {
         ARS: 0,
@@ -2201,7 +2450,6 @@ function updateCart() {
 
     document.getElementById('checkout').disabled = false;
 }
-
 
 // COPIAR PEDIDO COMPLETO
 function copyOrder() {
@@ -2239,20 +2487,39 @@ function copyOrder() {
 
     let productos = '';
 
-    entries.forEach((o, i) => {
-        const cantidad = cart[o.id];
-        const subtotal = o.price * cantidad;
+  entries.forEach((o, i) => {
+    const cantidad = cart[o.id];
+    const subtotal = o.price * cantidad;
 
-        totals[o.currency] += subtotal;
+    totals[o.currency] += subtotal;
 
-        productos += `
+    const variants = window.cartColors?.[o.id] || {};
+    const hasVariants = o.category === 'ropa' && Object.keys(variants).length > 0;
+
+    productos += `
 ${i + 1}. ${o.name}
-   Cantidad: ${cantidad}
-   ${o.qty > 1 ? 'Unidades incluidas: ' + (o.qty * cantidad) + '\n   ' : ''}Precio unitario: ${fmt(o.price, o.currency)}
+`;
+
+    if (hasVariants) {
+        productos += `   Colores y talles:\n`;
+
+        Object.entries(variants).forEach(([variant, quantity]) => {
+            productos += `   - ${variant}: ${quantity} unidades\n`;
+        });
+
+        productos += `   Total de prendas: ${cantidad}\n`;
+    } else {
+        productos += `   Cantidad: ${cantidad}\n`;
+
+        if (o.qty > 1) {
+            productos += `   Unidades incluidas: ${o.qty * cantidad}\n`;
+        }
+    }
+
+    productos += `   Precio unitario: ${fmt(o.price, o.currency)}
    Subtotal: ${fmt(subtotal, o.currency)}
 `;
-    });
-
+});
     const total = [
         totals.ARS ? fmt(totals.ARS, 'ARS') : null,
         totals.USDT ? fmt(totals.USDT, 'USDT') : null
@@ -2313,6 +2580,32 @@ Pedido sujeto a confirmación de disponibilidad.
     }
 }
 
+// MODIFICAR CANTIDAD DE CADA COLOR
+// MODIFICAR CANTIDAD DE CADA COMBINACIÓN DE COLOR Y TALLE
+function changeColorQty(id, variant, n) {
+    if (!window.cartColors || !window.cartColors[id] || !window.cartColors[id][variant]) {
+        return;
+    }
+
+    window.cartColors[id][variant] += n;
+
+    if (window.cartColors[id][variant] <= 0) {
+        delete window.cartColors[id][variant];
+    }
+
+    const totalQuantity = Object.values(window.cartColors[id])
+        .reduce((sum, quantity) => sum + quantity, 0);
+
+    if (totalQuantity <= 0) {
+        delete window.cartColors[id];
+        delete cart[id];
+    } else {
+        cart[id] = totalQuantity;
+    }
+
+    updateCart();
+}
+    
 // MODIFICAR CANTIDAD
 function changeQty(id, n) {
     cart[id] += n;
@@ -2325,9 +2618,14 @@ function changeQty(id, n) {
 }
 
 
-// ELIMINAR PRODUCTO
+// ELIMINAR PRODUCTO Y SUS VARIANTES
 function removeItem(id) {
     delete cart[id];
+
+    if (window.cartColors) {
+        delete window.cartColors[id];
+    }
+
     updateCart();
 }
 
