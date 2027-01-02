@@ -515,6 +515,87 @@
     margin:0;
 }
 
+/* GALERÍA EXCLUSIVA DE ROPA */
+.ropa-gallery{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px !important;
+    margin:14px 0 20px;
+}
+
+.ropa-gallery img{
+    width:100% !important;
+    height:260px !important;
+    object-fit:contain !important;
+    background:#f5f6f8;
+    border-radius:12px;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+/* SELECTOR DE COLOR Y TALLES */
+.variant-table-wrap{
+    width:100%;
+    overflow-x:auto;
+    margin-top:12px;
+    border-radius:10px;
+}
+
+.variant-table{
+    width:100%;
+    min-width:620px;
+    border-collapse:separate;
+    border-spacing:5px;
+    table-layout:auto;
+}
+
+.variant-table th{
+    padding:10px 6px;
+    font-size:13px;
+    color:#07142c;
+    text-align:center;
+    white-space:nowrap;
+}
+
+.variant-table tbody th{
+    text-align:left;
+    min-width:105px;
+    font-weight:700;
+}
+
+.variant-table td{
+    padding:4px;
+}
+
+.variant-table input{
+    width:100%;
+    height:38px;
+    box-sizing:border-box;
+    border:1px solid #d5deea;
+    border-radius:8px;
+    background:white;
+    padding:6px;
+    text-align:center;
+    font-size:14px;
+    outline:none;
+}
+
+.variant-table input:focus{
+    border-color:#287bff;
+    box-shadow:0 0 0 3px rgba(40,123,255,.12);
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media(max-width:600px){
+    .ropa-gallery{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .ropa-gallery img{
+        height:190px !important;
+    }
+}
+    
 </style>
     
 <link rel="preconnect" href="https://http2.mlstatic.com">
@@ -2148,7 +2229,7 @@ filteredOffers.forEach(o=>{
                         <span class="unit">${o.category==='ropa'?o.subcategory.toUpperCase():(o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER')}</span>
                     </div>
 
-                    <div class="gamer-gallery">
+                    <div class="gamer-gallery ${o.category==='ropa'?'ropa-gallery':''}">
                         ${images}
                     </div>
 
