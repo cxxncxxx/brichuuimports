@@ -316,6 +316,7 @@
     background: #f5f6f8;
     border-radius: 12px;
     padding: 8px;
+    box-sizing: border-box;
 }
 
 @media (max-width: 520px) {
@@ -424,7 +425,7 @@
     }
 }
 
-    /* NOTIFICACIÓN DE PEDIDO COPIADO */
+/* NOTIFICACIÓN DE PEDIDO COPIADO */
 .toast {
     position: fixed;
     bottom: 25px;
@@ -453,267 +454,151 @@
 }
 
 /* SELECTOR DE COLORES EN PRODUCTOS */
-.clothing-colors{
-    margin-top:14px;
-    padding:12px;
-    background:#f4f7fc;
-    border:1px solid #e1e8f3;
-    border-radius:12px;
+.clothing-colors {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f4f7fc;
+    border: 1px solid #e1e8f3;
+    border-radius: 12px;
 }
 
-.clothing-colors strong{
-    display:block;
-    font-size:13px;
-    color:#07142c;
-    margin-bottom:10px;
+.clothing-colors strong {
+    display: block;
+    font-size: 13px;
+    color: #07142c;
+    margin-bottom: 10px;
 }
 
-.color-option{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:7px 0;
-    border-bottom:1px solid #e1e8f3;
+.color-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e1e8f3;
 }
 
-.color-option:last-child{
-    border-bottom:none;
+.color-option:last-child {
+    border-bottom: none;
 }
 
-.color-option label{
-    font-size:13px;
-    font-weight:600;
-    color:#26364d;
+.color-option label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #26364d;
 }
 
-.color-option input{
-    width:70px;
-    padding:7px;
-    border:1px solid #cbd5e1;
-    border-radius:8px;
-    text-align:center;
-    font-size:14px;
+.color-option input {
+    width: 70px;
+    padding: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
 }
 
 /* VARIANTES DENTRO DEL CARRITO */
-.cart-color-list{
-    margin-top:10px;
+.cart-color-list {
+    margin-top: 10px;
 }
 
-.cart-color-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:6px 0;
-    font-size:13px;
-    border-bottom:1px solid #e8edf5;
+.cart-color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #e8edf5;
 }
 
-.cart-color-row .item-actions{
-    margin:0;
-}
-
-/* GALERÍA EXCLUSIVA DE ROPA */
-.ropa-gallery{
-    display:grid !important;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:12px !important;
-    margin:14px 0 20px;
-}
-
-.ropa-gallery img{
-    width:100% !important;
-    height:260px !important;
-    object-fit:contain !important;
-    background:#f5f6f8;
-    border-radius:12px;
-    padding:10px;
-    box-sizing:border-box;
+.cart-color-row .item-actions {
+    margin: 0;
 }
 
 /* SELECTOR DE COLOR Y TALLES */
-.variant-table-wrap{
-    width:100%;
-    overflow-x:auto;
-    margin-top:12px;
-    border-radius:10px;
+.variant-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+    border-radius: 10px;
 }
 
-.variant-table{
-    width:100%;
-    min-width:620px;
-    border-collapse:separate;
-    border-spacing:5px;
-    table-layout:auto;
+.variant-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: separate;
+    border-spacing: 5px;
+    table-layout: auto;
 }
 
-.variant-table th{
-    padding:10px 6px;
-    font-size:13px;
-    color:#07142c;
-    text-align:center;
-    white-space:nowrap;
+.variant-table th {
+    padding: 10px 6px;
+    font-size: 13px;
+    color: #07142c;
+    text-align: center;
+    white-space: nowrap;
 }
 
-.variant-table tbody th{
-    text-align:left;
-    min-width:105px;
-    font-weight:700;
+.variant-table tbody th {
+    text-align: left;
+    min-width: 105px;
+    font-weight: 700;
 }
 
-.variant-table td{
-    padding:4px;
+.variant-table td {
+    padding: 4px;
 }
 
-.variant-table input{
-    width:100%;
-    height:38px;
-    box-sizing:border-box;
-    border:1px solid #d5deea;
-    border-radius:8px;
-    background:white;
-    padding:6px;
-    text-align:center;
-    font-size:14px;
-    outline:none;
+.variant-table input {
+    width: 100%;
+    height: 38px;
+    box-sizing: border-box;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    background: white;
+    padding: 6px;
+    text-align: center;
+    font-size: 14px;
+    outline: none;
 }
 
-.variant-table input:focus{
-    border-color:#287bff;
-    box-shadow:0 0 0 3px rgba(40,123,255,.12);
+.variant-table input:focus {
+    border-color: #287bff;
+    box-shadow: 0 0 0 3px rgba(40,123,255,.12);
 }
 
-/* ADAPTACIÓN PARA CELULARES */
-@media(max-width:600px){
-    .ropa-gallery{
-        grid-template-columns:repeat(2,minmax(0,1fr));
+/* GALERÍA DE ROPA: DOS IMÁGENES POR FILA */
+.ropa-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 14px 0 20px !important;
+}
+
+.ropa-gallery img {
+    display: block !important;
+    width: 100% !important;
+    height: 190px !important;
+    object-fit: contain !important;
+    background: #f5f6f8 !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    .ropa-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
-    .ropa-gallery img{
-        height:190px !important;
-    }
-}
-
-/* GALERÍA COMPACTA DE ROPA */
-.ropa-gallery{
-    display:flex !important;
-    flex-direction:column !important;
-    gap:10px !important;
-    width:100%;
-    margin:12px 0 18px;
-}
-
-.ropa-main-container{
-    width:100%;
-    height:300px;
-    background:#f5f6f8;
-    border-radius:12px;
-    overflow:hidden;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.ropa-main-image{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    padding:10px;
-    box-sizing:border-box;
-}
-
-.ropa-thumbnails{
-    display:flex;
-    gap:9px;
-    overflow-x:auto;
-    padding:3px 2px 8px;
-    scrollbar-width:thin;
-}
-
-.ropa-thumb{
-    flex:0 0 76px;
-    width:76px;
-    height:82px;
-    padding:3px;
-    border:2px solid transparent;
-    border-radius:9px;
-    background:#f3f5f8;
-    cursor:pointer;
-    overflow:hidden;
-}
-
-.ropa-thumb.active{
-    border-color:#287bff;
-}
-
-.ropa-thumb img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-}
-
-@media(max-width:600px){
-    .ropa-main-container{
-        height:230px;
-    }
-
-    .ropa-thumb{
-        flex-basis:65px;
-        width:65px;
-        height:72px;
-    }
-}
-
-    /* CORRECCIÓN DEFINITIVA DE GALERÍA ROPA */
-/* GALERÍA DE ROPA EN CUADRÍCULA */
-.ropa-gallery{
-    display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:10px !important;
-    width:100% !important;
-    margin:14px 0 !important;
-}
-
-.ropa-main-container{
-    display:none !important;
-}
-
-.ropa-thumbnails{
-    display:contents !important;
-}
-
-.ropa-thumb{
-    display:block !important;
-    width:100% !important;
-    height:210px !important;
-    padding:5px !important;
-    border:1px solid #e2e6ed !important;
-    border-radius:12px !important;
-    background:#f5f6f8 !important;
-    overflow:hidden !important;
-}
-
-.ropa-thumb img{
-    display:block !important;
-    width:100% !important;
-    height:100% !important;
-    object-fit:contain !important;
-    padding:0 !important;
-}
-
-.ropa-thumb.active{
-    border-color:#e2e6ed !important;
-}
-
-@media(max-width:600px){
-    .ropa-thumb{
-        height:170px !important;
+    .ropa-gallery img {
+        height: 155px !important;
     }
 }
 </style>
-    
+
 <link rel="preconnect" href="https://http2.mlstatic.com">
 <link rel="preconnect" href="https://imagenes.compragamer.com">
 
@@ -2530,44 +2415,15 @@ filteredOffers.forEach(o=>{
             `).join('');
 
             el.innerHTML=`
-                <div class="gamer-card">
-                    <div class="card-top">
-                        <span class="pill">${o.category==='ropa'?'Ropa':'Gamer'}</span>
-                        <span class="unit">${o.category==='ropa'?o.subcategory.toUpperCase():(o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER')}</span>
-                    </div>
-
-                   ${o.category==='ropa' ? `
-    <div class="ropa-gallery">
-
-        <div class="ropa-main-container">
-            <img
-                id="ropa-main-${o.id}"
-                class="ropa-main-image"
-                src="${o.images[0]}"
-                alt="${o.name}"
-                loading="lazy"
-            >
-        </div>
-
-        <div class="ropa-thumbnails">
-            ${o.images.map((img,index)=>`
-                <button
-                    type="button"
-                    class="ropa-thumb ${index===0?'active':''}"
-                    onclick="changeRopaImage('${o.id}',${index})"
-                >
-                    <img src="${img}" loading="lazy" alt="${o.name}">
-                </button>
-            `).join('')}
-        </div>
-
+              <div class="gamer-card">
+    <div class="card-top">
+        <span class="pill">${o.category==='ropa'?'Ropa':'Gamer'}</span>
+        <span class="unit">${o.category==='ropa'?o.subcategory.toUpperCase():(o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER')}</span>
     </div>
-` : `
-    <div class="gamer-gallery">
+
+    <div class="gamer-gallery ${o.category==='ropa'?'ropa-gallery':''}">
         ${images}
     </div>
-`}
-
                     <div class="gamer-info">
                         <h3>${o.name}</h3>
                         <p>${o.desc}</p>
