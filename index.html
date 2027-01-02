@@ -2423,9 +2423,9 @@ filteredOffers.forEach(o=>{
         <span class="unit">${o.category==='ropa'?o.subcategory.toUpperCase():(o.subtype==='pc'?'PC GAMER':'NOTEBOOK GAMER')}</span>
     </div>
 
-    <div class="gamer-gallery ${o.category==='ropa'?'ropa-gallery':''}">
-        ${images}
-    </div>
+    <div class="${o.category==='ropa'?'ropa-gallery':'gamer-gallery'}" style="${o.category==='ropa'?'display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;':''}">
+    ${images}
+</div>
                     <div class="gamer-info">
                         <h3>${o.name}</h3>
                         <p>${o.desc}</p>
